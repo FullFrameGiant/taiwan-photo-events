@@ -50,7 +50,7 @@ async function mapEnter() {
   map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 6, maxZoom: 18 }).fitBounds([[21.9, 119.9], [25.3, 122]]);
   L.control.attribution({ prefix: false }).addTo(map).addAttribution('底圖 © <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>，地點 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
   L.control.zoom({ position: 'topright', zoomInTitle: '放大', zoomOutTitle: '縮小' }).addTo(map);
-  L.tileLayer(TILE, { maxZoom: 18 }).addTo(map);
+  L.tileLayer(TILE, { maxZoom: 18, bounds: [[20.5, 116.5], [27, 124]] }).addTo(map);
   map.on('click', e => { if (geoErr) setHere({ lat: e.latlng.lat, lng: e.latlng.lng, manual: true }); else if (picked) pick(null); });
   if (here) setHere(here, true); else { drawPins(); locate(); }
 }
