@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 20:29",
+ "generated": "2026-12-16 20:39",
  "matched": {
   "ntpc-xmas": [
    {
@@ -255,6 +255,14 @@
    "deadline": "2026-12-21"
   },
   {
+   "org": "台北攝影學會",
+   "kind": "contest",
+   "title": "台北攝影學會創會70週年『鄭季超紀念攝影獎』",
+   "url": "http://www.photo.org.tw/news-1-1.aspx?nid=1665",
+   "posted": "2026-12-16",
+   "deadline": "2026-12-21"
+  },
+  {
    "org": "彰化縣攝影學會",
    "kind": "outing",
    "title": "彰化縣攝影學會116年1月份攝影外拍活動",
@@ -287,6 +295,13 @@
    "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3018",
    "posted": "2026-11-04",
    "deadline": "2027-03-31"
+  },
+  {
+   "org": "台北攝影學會",
+   "kind": "contest",
+   "title": "2027 台北攝影獎 徵件開始囉！",
+   "url": "http://www.photo.org.tw/news-1-1.aspx?nid=1661",
+   "posted": "2026-12-16"
   }
  ],
  "sources": [
@@ -295,50 +310,50 @@
    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019",
    "ok": true,
    "n": 236,
-   "at": "2026-12-16 20:29"
+   "at": "2026-12-16 20:39"
   },
   {
    "name": "觀光署開放資料",
    "url": "https://data.gov.tw/dataset/7778",
    "ok": true,
    "n": 53,
-   "at": "2026-12-16 20:29"
+   "at": "2026-12-16 20:39"
   },
   {
    "name": "臺中市攝影學會",
    "url": "https://www.taichungphoto.org.tw/",
-   "ok": true,
-   "n": 10,
-   "at": "2026-12-16 20:29"
+   "ok": false,
+   "n": 0,
+   "at": "2026-12-16 20:29",
+   "err": "HTTPError"
   },
   {
    "name": "台北攝影學會",
    "url": "http://www.photo.org.tw/",
-   "ok": false,
-   "n": 0,
-   "at": "2026-12-16 20:18",
-   "err": "RuntimeError"
+   "ok": true,
+   "n": 6,
+   "at": "2026-12-16 20:39"
   },
   {
    "name": "新北市攝影學會",
    "url": "http://www.tcps.org.tw/",
    "ok": true,
    "n": 25,
-   "at": "2026-12-16 20:29"
+   "at": "2026-12-16 20:39"
   },
   {
    "name": "桃園攝影學會",
    "url": "https://www.tps.tw/",
    "ok": true,
    "n": 4,
-   "at": "2026-12-16 20:29"
+   "at": "2026-12-16 20:39"
   },
   {
    "name": "彰化縣攝影學會",
    "url": "http://www.changhuaphoto.org.tw/",
    "ok": true,
    "n": 5,
-   "at": "2026-12-16 20:29"
+   "at": "2026-12-16 20:39"
   }
  ]
 }
