@@ -242,6 +242,7 @@ body.open{overflow:hidden}
 /* 更新資料 */
 #upd{position:fixed;inset:auto 0 0;width:100%;max-width:680px;max-height:88dvh;margin:0 auto;border:0;padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
 #upd::backdrop{background:#0009}
+#upd:focus{outline:0}
 #upd .hd{display:flex;justify-content:space-between;align-items:center}
 #upd h2{font:900 22px/1.35 var(--num)}
 #upd h3{font:700 17px/1.4 var(--num);margin-top:20px}

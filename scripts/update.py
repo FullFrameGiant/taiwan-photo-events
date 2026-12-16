@@ -598,6 +598,16 @@ MEDIA = {"cna.com.tw": "中央社", "ltn.com.tw": "自由時報", "udn.com": "�
          "ctee.com.tw": "工商時報", "taiwanhot.net": "台灣好新聞", "pchome.com.tw": "PChome 新聞", "yam.com": "蕃新聞", "epochtimes.com": "大紀元"}
 
 
+NOT_SKY = re.compile(r"《[^》]*流星雨[^》]*》|流星花園|偶像|歌手|歌曲|專輯|演唱|單曲|翻唱|手遊|遊戲|劇組|F4")
+IS_SKY = re.compile(r"座|極大|天文|天象|觀星|追星|觀賞|觀測|夜空|星空|每小時|火流星|肉眼|\d\s*[/月]\s*\d")
+
+
+def about_sky(title, url):
+    """「流星雨」也是歌名與劇情用語，只留天文報導。"""
+    host = urlsplit(url).hostname or ""
+    return "流星雨" in title and bool(IS_SKY.search(title)) and not NOT_SKY.search(title) and not re.match(r"(ent|star|game|stars)\.", host)
+
+
 def shower_of(title, day, peaks=()):
     """判斷報導講的是哪一場：先看星座名稱，再看標題裡的日期、月份，都沒有就算發布後最近的一場。"""
     for sid, name in SHOWERS.items():
@@ -665,10 +675,11 @@ def meteor_news(peaks):
         title = squash(html.unescape(a.get("title", "")))
         title = re.sub(r"(?<=[\u3000-\u303f\uff00-\uffef])\s+|\s+(?=[\u3000-\u303f\uff00-\uffef])", "", title)
         title = re.sub(r"\s*[|｜_]\s*[^|｜_]{1,14}$", "", title)
+        title = re.sub(r"(?<=\d)\s*/\s*(?=\d)", "/", title)
         m = re.match(r"(20\d\d)(\d\d)(\d\d)", a.get("seendate", ""))
         host = urlsplit(a.get("url", "")).hostname or ""
         name = next((v for d, v in MEDIA.items() if host == d or host.endswith("." + d)), "")
-        if "流星雨" not in title or not m or not (name or host.endswith(".tw") or a.get("sourcecountry") == "Taiwan"):
+        if not about_sky(title, a.get("url", "")) or not m or not (name or host.endswith(".tw") or a.get("sourcecountry") == "Taiwan"):
             continue
         k = norm(title)[:16]
         if k in seen:
@@ -729,7 +740,7 @@ def main():
     got = run("流星雨新聞搜尋（GDELT）", "https://www.gdeltproject.org/", lambda: meteor_news(peaks), len) or []
     urls = {x["url"] for x in got}
     news = got + [x for x in was.get("news", []) if x["url"] not in urls]
-    news = [x for x in news if x["date"] >= str(TODAY - dt.timedelta(days=60))]
+    news = [x for x in news if x["date"] >= str(TODAY - dt.timedelta(days=60)) and about_sky(x["title"], x["url"])]
     res["meteor"] = {"sky": sky, "news": sorted(news, key=lambda x: x["date"], reverse=True)[:60]}
 
     home = {"臺中市攝影學會": "https://www.taichungphoto.org.tw/", "台北攝影學會": "http://www.photo.org.tw/",

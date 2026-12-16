@@ -344,22 +344,15 @@
     "url": "https://woman.udn.com/woman/story/123162/9919775"
    },
    {
-    "id": "gem",
-    "title": "偶像劇教母現身「恆星之城」坐C位聽《流星雨》周董送花不忘宣傳",
-    "date": "2026-11-29",
-    "src": "自由時報",
-    "url": "https://ent.ltn.com.tw/article/breakingnews/5657736"
-   },
-   {
     "id": "ori",
-    "title": "天文迷注意！獵戶座流星雨於10 / 22凌晨登場 流星「肉眼可見」1小時20顆",
+    "title": "天文迷注意！獵戶座流星雨於10/22凌晨登場 流星「肉眼可見」1小時20顆",
     "date": "2026-10-21",
     "src": "Newtalk",
     "url": "https://newtalk.tw/news/view/2026-10-21/1066712"
    },
    {
     "id": "ori",
-    "title": "獵戶座流星雨來了！「肉眼可見」極大期在10 / 22",
+    "title": "獵戶座流星雨來了！「肉眼可見」極大期在10/22",
     "date": "2026-10-20",
     "src": "ETtoday",
     "url": "https://www.ettoday.net/news/20261020/3257982.htm"
@@ -395,7 +388,7 @@
    "name": "流星雨新聞搜尋（GDELT）",
    "url": "https://www.gdeltproject.org/",
    "ok": true,
-   "n": 7,
+   "n": 6,
    "at": "2026-12-16 21:31",
    "tried": "2026-12-16 21:31"
   },
