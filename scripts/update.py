@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""抓取官方活動日期與攝影學會公告，寫入 data/auto.json。
+
+只用 Python 標準函式庫。任何一個來源失敗都不會中斷，
+該來源會沿用上一次成功抓到、而且還沒過期的資料。
+"""
+import datetime as dt
+import html
+import io
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from urllib.parse import urljoin
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+TZ = dt.timezone(dt.timedelta(hours=8))
+NOW = dt.datetime.now(TZ)
+TODAY = NOW.date()
+UA = ("Mozilla/5.0 (compatible; taiwan-photo-events/1.0; "
+      "+https://github.com/FullFrameGiant/taiwan-photo-events)")
+
+CAL = "https://www.taiwan.net.tw/m1.aspx?sNo=0001019"
+OPEN_DATA = "https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip"
+
+# 名稱出現這些字才視為適合拍照的官方活動
+PHOTOGENIC = re.compile(
+    r"燈|光節|光影|光雕|煙火|花火|花季|花海|賞花|櫻|梅花|桐花|海芋|繡球|金針|荷|蓮花|菊|芒花|楓|落羽|"
+    r"螢|蝶|賞鷹|賞鳥|星空|銀河|日出|夕陽|雲海|熱氣球|風箏|沙雕|地景|藝術季|藝術節|"
+    r"媽祖|遶境|繞境|進香|廟會|陣頭|宋江|中元|城隍|元宵|天燈|蜂炮|龍舟|端午|豐年|祭典|耶誕|聖誕|跨年|踩街|嘉年華")
+NOT_PHOTO = re.compile(r"馬拉松|路跑|書展|時裝|自行車|論壇|研習|講座|招生|徵才|競賽報名|親子課|工作坊|優惠|補助|抽獎|住宿")
+OVERSEAS = re.compile(
+    r"日本|北海道|東京|京都|大陸|中國|甘南|新疆|南疆|北疆|青海|西藏|雲南|貴州|四川|東北冬季|呼倫貝爾|內蒙|壩上|"
+    r"黃山|霞浦|婺源|寧波|福建|土樓|錢塘江|仙本那|馬來西亞|越南|北越|泰國|緬甸|寮國|柬埔寨|印尼|印度|尼泊爾|"
+    r"韓國|冰島|挪威|歐洲|義大利|紐西蘭|澳洲|肯亞|非洲|美國|加拿大|土耳其|蒙古|斯里蘭卡|海外|張家界|桂林")
+CLUB_SKIP = re.compile(r"評審|成績|積分|榮譽|會訊|雙月刊|月刊|招生|課程|基礎班|進階班|幹部班|創作班|實戰班|初階班|"
+                       r"便當|榮銜|考選|甄試|得獎|入選作品|章程|年度旅遊資訊|人氣獎|結業")
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def fetch(url, tries=2, timeout=40):
+    err = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001 - 單一來源失敗要能繼續
+            err = e
+            time.sleep(3 * (i + 1))
+    raise err
+
+
+def text_of(raw):
+    if isinstance(raw, str):
+        return raw
+    for enc in ("utf-8-sig", "cp950"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", "replace")
+
+
+def clean(s):
+    s = re.sub(r"<!--.*?-->", " ", s, flags=re.S)
+    s = re.sub(r"<(script|style)\b.*?</\1>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def mkdate(y, m, d):
+    y = int(y)
+    if y < 1911:
+        y += 1911
+    try:
+        return dt.date(y, int(m), int(d))
+    except ValueError:
+        return None
+
+
+# ---------- 日期解析 ----------
+SEP = r"\s*[~～〜–—－\-至到]+\s*"
+FULL = re.compile(
+    r"(?<!\d)(20\d\d|1[0-4]\d)\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})(?!\d)\s*日?"
+    r"(?:\s*[（(][^（）()]{1,8}[)）])?"
+    r"(?:" + SEP + r"(?:(20\d\d|1[0-4]\d)\s*[年./\-]\s*)?(?:(\d{1,2})\s*[月./\-]\s*)?(\d{1,2})(?![\d:：])\s*日?)?")
+COMPACT8 = re.compile(r"(?<!\d)(20\d\d)([01]\d)([0-3]\d)(?:[-－~～](?:(20\d\d))?([01]\d)([0-3]\d))?(?!\d)")
+COMPACT7 = re.compile(r"(?<!\d)(1[0-4]\d)([01]\d)([0-3]\d)(?!\d)")
+SHORT = re.compile(r"(?<![\d/.:])(\d{1,2})\s*[/月]\s*(\d{1,2})(?![\d/:：])\s*日?")
+
+
+def find_ranges(text, base=None):
+    """回傳 [(開始, 結束)]，沒有年份時以 base 的年份推算。"""
+    out, used = [], []
+
+    def free(m):
+        if any(a < m.end() and m.start() < b for a, b in used):
+            return False
+        used.append(m.span())
+        return True
+
+    for m in FULL.finditer(text):
+        s = mkdate(*m.group(1, 2, 3))
+        if not s or not free(m):
+            continue
+        e = s
+        if m.group(6):
+            e = mkdate(m.group(4) or s.year, m.group(5) or s.month, m.group(6)) or s
+            if e < s:
+                e = s
+        out.append((m.start(), s, e))
+    for m in COMPACT8.finditer(text):
+        s = mkdate(*m.group(1, 2, 3))
+        if s and free(m):
+            e = mkdate(m.group(4) or s.year, m.group(5), m.group(6)) if m.group(5) else s
+            out.append((m.start(), s, e if e and e >= s else s))
+    for m in COMPACT7.finditer(text):
+        s = mkdate(*m.group(1, 2, 3))
+        if s and free(m):
+            out.append((m.start(), s, s))
+    if base:
+        for m in SHORT.finditer(text):
+            if not free(m):
+                continue
+            s = mkdate(base.year, *m.group(1, 2))
+            if not s:
+                continue
+            if s < base - dt.timedelta(days=45):
+                s = mkdate(base.year + 1, *m.group(1, 2)) or s
+            out.append((m.start(), s, s))
+    return [(s, e) for _, s, e in sorted(out)]
+
+
+def parse_official(text):
+    """觀光署活動年曆的日期欄，例如 2027-02-20、2027-02-27。"""
+    text = text.strip()
+    iso = re.findall(r"(20\d\d)[-/](\d{1,2})[-/](\d{1,2})", text)
+    if not iso or re.search(r"[A-Z]{2}\d\d", text):
+        return None
+    if re.fullmatch(r"20\d\d-\d\d-\d\d(?:、20\d\d-\d\d-\d\d)+", text):
+        days = sorted(str(mkdate(*d)) for d in iso)
+        return {"s": days[0], "e": days[-1], "days": days}
+    last = y = mo = None
+    found = []
+    for tok in re.split(r"[,、，;；]", text):
+        for m in re.finditer(r"(?:(20\d\d)[-/])?(?:(\d{1,2})[-/])?(\d{1,2})(?!\d)", tok):
+            y, mo = m.group(1) or y, m.group(2) or mo
+            if not (y and mo):
+                continue
+            d = mkdate(y, mo, m.group(3))
+            if d and (last is None or d >= last):
+                found.append(d)
+                last = d
+    return {"s": str(found[0]), "e": str(found[-1])} if found else None
+
+
+# ---------- 官方活動 ----------
+CAL_ITEM = re.compile(
+    r'<a[^>]+href="([^"]*lid=(\d+)[^"]*)"[^>]*class="columnBlock-title"[^>]*>(.*?)</a>\s*'
+    r'<span class="date">(.*?)</span>', re.S)
+
+
+def calendar_items(page_html):
+    for m in CAL_ITEM.finditer(page_html):
+        yield {"name": clean(m.group(3)), "when": clean(m.group(4)), "url": f"{CAL}&lid={m.group(2)}"}
+
+
+def get_calendar():
+    items, pages = [], 1
+    n = 1
+    while n <= min(pages, 30):
+        page = text_of(fetch(CAL + (f"&page={n}" if n > 1 else "")))
+        m = re.search(r"目前頁次：\s*\d+\s*/\s*(\d+)", clean(page))
+        if m:
+            pages = int(m.group(1))
+        got = list(calendar_items(page))
+        if n == 1 and not got:
+            raise RuntimeError("活動年曆頁面格式改變，找不到任何活動")
+        items += got
+        n += 1
+        time.sleep(1)
+    return items
+
+
+def norm(s):
+    return re.sub(r"[\s「」『』\-－—~～・·．.()（）]", "", s).replace("臺", "台").replace("𪹚", "火旁")
+
+
+def match_editions(events, cal):
+    matched, hit = {}, set()
+    for ev in events:
+        for it in cal:
+            if any(norm(k) in norm(it["name"]) for k in ev.get("match", [])):
+                hit.add(it["url"])
+                p = parse_official(it["when"])
+                if not p:
+                    continue
+                span = (dt.date.fromisoformat(p["e"]) - dt.date.fromisoformat(p["s"])).days
+                if dt.date.fromisoformat(p["e"]) >= TODAY and span <= 200:
+                    matched.setdefault(ev["id"], []).append(
+                        {**p, "url": it["url"], "by": "交通部觀光署", "title": it["name"]})
+    return matched, hit
+
+
+def photogenic(name):
+    return bool(PHOTOGENIC.search(name)) and not NOT_PHOTO.search(name)
+
+
+def extra_from_calendar(cal, hit):
+    out = []
+    for it in cal:
+        if it["url"] in hit or not photogenic(it["name"]):
+            continue
+        p = parse_official(it["when"])
+        if p and dt.date.fromisoformat(p["e"]) >= TODAY:
+            out.append({"name": it["name"], **p, "url": it["url"], "city": "", "by": "交通部觀光署"})
+    return out
+
+
+def city_of(rec):
+    """LocatedCities 可能是字串、物件或清單，逐一嘗試。"""
+    def dig(x):
+        if isinstance(x, str):
+            m = re.search(r"[一-鿿]{2}[縣市]", x)
+            return m.group(0) if m else ""
+        if isinstance(x, dict):
+            for k in ("City", "Name", "LocatedCity"):
+                if k in x and dig(x[k]):
+                    return dig(x[k])
+        if isinstance(x, list):
+            for i in x:
+                if dig(i):
+                    return dig(i)
+        return ""
+    return dig(rec.get("LocatedCities")) or dig(rec.get("PostalAddress")) or dig(rec.get("EventName"))
+
+
+def biggest_list(x):
+    best = []
+    if isinstance(x, list):
+        if x and all(isinstance(i, dict) for i in x) and any("EventName" in i for i in x):
+            best = x
+        for i in x:
+            b = biggest_list(i)
+            best = b if len(b) > len(best) else best
+    elif isinstance(x, dict):
+        for v in x.values():
+            b = biggest_list(v)
+            best = b if len(b) > len(best) else best
+    return best
+
+
+def parse_open_data(raw):
+    recs = []
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        for n in z.namelist():
+            if n.lower().endswith(".json") and z.getinfo(n).file_size < 200_000_000:
+                recs += biggest_list(json.loads(text_of(z.read(n))))
+    if not recs:
+        raise RuntimeError("開放資料裡找不到活動清單")
+    out = []
+    for r in recs:
+        name = clean(str(r.get("EventName") or ""))
+        s, e = str(r.get("StartDateTime") or "")[:10], str(r.get("EndDateTime") or "")[:10]
+        if not name or not photogenic(name) or "Cancelled" in str(r.get("EventStatus") or ""):
+            continue
+        try:
+            sd, ed = dt.date.fromisoformat(s), dt.date.fromisoformat(e)
+        except ValueError:
+            continue
+        if ed < TODAY or sd > TODAY + dt.timedelta(days=240) or (ed - sd).days > 200:
+            continue
+        url = str(r.get("WebsiteURL") or "")
+        out.append({"name": name[:60], "s": s, "e": e, "city": city_of(r),
+                    "url": url if url.startswith("http") else "", "by": "觀光署開放資料"})
+    return out
+
+
+def dedupe(extra, events):
+    keys = [norm(k) for ev in events for k in ev.get("match", []) + [ev["name"]]]
+    seen, out = set(), []
+    for x in sorted(extra, key=lambda x: (x["s"], x["e"])):
+        n = re.sub(r"^20\d\d(年)?", "", norm(x["name"]))
+        if any(k in n for k in keys) or n in seen:
+            continue
+        seen.add(n)
+        out.append(x)
+    return out[:80]
+
+
+# ---------- 攝影學會 ----------
+def kind_of(title, hint=""):
+    t = hint + title
+    if re.search(r"比賽|大賽|徵件|攝影獎|影賽|大會盃", t) and not re.search(r"外拍|拍攝活動", t):
+        return "contest"
+    if re.search(r"外拍|旅拍|旅遊|拍攝|采風|聯誼", t):
+        return "outing"
+    if re.search(r"講座|展覽|影展|個展|聯展", t):
+        return "talk"
+    return ""
+
+
+def row_links(page, base):
+    """表格列：日期、（類型）、標題連結。"""
+    page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    for tr in re.findall(r"<tr\b.*?</tr>", page, flags=re.S | re.I):
+        a = re.search(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', tr, re.S)
+        cells = [clean(c) for c in re.findall(r"<td\b.*?</td>", tr, flags=re.S | re.I)]
+        if not a or not cells or not re.match(r"20\d\d-\d\d-\d\d$", cells[0]):
+            continue
+        yield cells[0], (cells[1] if len(cells) > 2 else ""), \
+            re.sub(r"\s*HOT!\s*$", "", clean(a.group(2))), urljoin(base, html.unescape(a.group(1)))
+
+
+DEADLINE = re.compile(r"徵件|收件|截止|徵選時間|投件期間|報名期間")
+WHEN = re.compile(r"日期|拍攝時間|活動時間|集合時間|展期|時間")
+
+
+def detail_dates(body, kind, posted):
+    """從內文找截止日或活動日。"""
+    lines = [l for l in re.split(r"\n|。|※", body) if l.strip()]
+    if kind == "contest":
+        ds = [e for l in lines if DEADLINE.search(l) for _, e in find_ranges(l, posted)]
+        if ds:
+            return {"deadline": str(max(ds))}
+    for l in lines:
+        if WHEN.search(l) and not re.search(r"評審|公告日", l):
+            r = [x for x in find_ranges(l, posted) if x[1] >= posted]
+            if r:
+                return {"s": str(r[0][0]), "e": str(r[0][1])}
+    return {}
+
+
+def body_lines(page):
+    page = re.sub(r"<(br|/p|/div|/li|/tr|/h\d)[^>]*>", "\n", page, flags=re.I)
+    return "\n".join(clean(l) for l in page.split("\n"))
+
+
+def club_item(org, kind, title, url, posted, **dates):
+    return {"org": org, "kind": kind, "title": title, "url": url, "posted": str(posted), **dates}
+
+
+def title_dates(title, kind, posted):
+    r = find_ranges(title, posted)
+    if not r:
+        return {}
+    s, e = r[0]
+    if kind == "contest" or "截止" in title:
+        return {"deadline": str(max(x[1] for x in r))}
+    return {"s": str(s), "e": str(e)}
+
+
+def taichung():
+    org, out, seen = "臺中市攝影學會", [], set()
+    base = "https://www.taichungphoto.org.tw/"
+    for path in ("news/news.php", "activity/activity.php"):
+        for posted, typ, title, url in row_links(text_of(fetch(base + path)), base + path):
+            p = dt.date.fromisoformat(posted)
+            kind = kind_of(title, typ)
+            if typ in ("公告", "研習班資訊", "研習班課程", "臺中沙龍", "會員月賽") and not re.search(r"拍攝活動|外拍", title):
+                continue
+            if not kind or url in seen or CLUB_SKIP.search(title) or (TODAY - p).days > 200:
+                continue
+            seen.add(url)
+            d = {}
+            try:
+                d = detail_dates(body_lines(text_of(fetch(url))), kind, p)
+                time.sleep(1)
+            except Exception as e:  # noqa: BLE001
+                log("  內文讀取失敗", url, repr(e)[:80])
+            out.append(club_item(org, kind, title, url, posted, **(d or title_dates(title, kind, p))))
+    return out
+
+
+def newtaipei():
+    org, out = "新北市攝影學會", []
+    for mode, hint in (("outdoor", "外拍"), ("competition", "比賽"), ("exchange", "展覽")):
+        base = f"http://www.tcps.org.tw/news.php?mode={mode}"
+        for posted, _, title, url in row_links(text_of(fetch(base)), base):
+            p = dt.date.fromisoformat(posted)
+            if CLUB_SKIP.search(title) or re.search(r"評比|雙月賽|沙龍", title) or (TODAY - p).days > 400:
+                continue
+            kind = {"外拍": "outing", "比賽": "contest", "展覽": "talk"}[hint]
+            out.append(club_item(org, kind, title, url, posted, **title_dates(title, kind, p)))
+        time.sleep(1)
+    return out
+
+
+def taipei():
+    org, out = "台北攝影學會", []
+    base = "http://www.photo.org.tw/default.aspx"
+    page = text_of(fetch(base))
+    pat = re.compile(r"<b>\s*<font[^>]*>\s*([^<]{2,8}?)-\s*</font>\s*</b>\s*<a[^>]+href=\"([^\"]+)\"[^>]*>(.*?)</a>"
+                     r"(?:\s*<font[^>]*>\s*<a[^>]*>(.*?)</a>)?", re.S)
+    for typ, href, title, when in pat.findall(page):
+        title, when = clean(title), clean(when or "")
+        kind = kind_of(title, typ)
+        if not kind or CLUB_SKIP.search(title):
+            continue
+        r = find_ranges(when)
+        d = {}
+        if r:
+            d = {"deadline": str(r[-1][1])} if kind == "contest" else {"s": str(r[0][0]), "e": str(r[0][1])}
+        if kind == "contest" and "徵件開始" in title:
+            d = {}
+        out.append(club_item(org, kind, title, urljoin(base, html.unescape(href)), TODAY, **d))
+    if not out and "攝影旅遊" not in page:
+        raise RuntimeError("首頁格式改變")
+    return out
+
+
+def taoyuan():
+    org, out = "桃園攝影學會", []
+    root = ET.fromstring(fetch("https://www.tps.tw/feed/"))
+    for it in root.iter("item"):
+        title, url = clean(it.findtext("title") or ""), (it.findtext("link") or "").strip()
+        try:
+            p = dt.datetime.strptime((it.findtext("pubDate") or "")[5:16], "%d %b %Y").date()
+        except ValueError:
+            p = TODAY
+        kind = kind_of(title)
+        if not kind or CLUB_SKIP.search(title) or (TODAY - p).days > 300:
+            continue
+        body = it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or it.findtext("description") or ""
+        out.append(club_item(org, kind, title, url, p, **(detail_dates(body_lines(body), kind, p) or title_dates(title, kind, p))))
+    return out
+
+
+def changhua():
+    org, out, seen = "彰化縣攝影學會", [], set()
+    base = "http://www.changhuaphoto.org.tw/main.php?fid=01"
+    page = text_of(fetch(base))
+    links = re.findall(r'<a[^>]+href="([^"]*news_id=\d+[^"]*)"[^>]*>(.*?)</a>(.{0,200})', page, re.S)
+    if not links:
+        raise RuntimeError("最新訊息格式改變")
+    for href, title, tail in links:
+        title = clean(title)
+        d = re.search(r"20\d\d-\d\d-\d\d", title + clean(tail))
+        url = urljoin(base, html.unescape(href))
+        if not title or url in seen or not d:
+            continue
+        seen.add(url)
+        p, kind = dt.date.fromisoformat(d.group(0)), kind_of(title)
+        if kind and not CLUB_SKIP.search(title) and (TODAY - p).days <= 200:
+            out.append(club_item(org, kind, title, url, p, **title_dates(title, kind, p)))
+    return out
+
+
+CLUBS = {"臺中市攝影學會": taichung, "台北攝影學會": taipei, "新北市攝影學會": newtaipei,
+         "桃園攝影學會": taoyuan, "彰化縣攝影學會": changhua}
+
+
+def alive(it):
+    """還沒過期；沒有日期的只保留最近 45 天公布的。"""
+    end = it.get("deadline") or it.get("e")
+    if end:
+        return end >= str(TODAY)
+    return (TODAY - dt.date.fromisoformat(it["posted"])).days <= 45
+
+
+def main():
+    events = json.loads((DATA / "events.json").read_text("utf-8"))["events"]
+    path = DATA / "auto.json"
+    old = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    old_src = {s["name"]: s for s in old.get("sources", [])}
+    stamp = NOW.strftime("%Y-%m-%d %H:%M")
+    sources, res = [], {"matched": old.get("matched", {}), "extra": [], "clubs": []}
+
+    def run(name, url, fn, count):
+        try:
+            v = fn()
+            sources.append({"name": name, "url": url, "ok": True, "n": count(v), "at": stamp})
+            log("OK ", name, count(v))
+            return v
+        except Exception as e:  # noqa: BLE001
+            last = old_src.get(name, {}).get("at", "")
+            sources.append({"name": name, "url": url, "ok": False, "n": 0, "at": last, "err": type(e).__name__})
+            log("ERR", name, repr(e)[:200])
+            return None
+
+    cal = run("觀光署活動年曆", CAL, get_calendar, len)
+    if cal is not None:
+        res["matched"], hit = match_editions(events, cal)
+        res["extra"] += extra_from_calendar(cal, hit)
+    else:
+        res["extra"] += [x for x in old.get("extra", []) if x["by"] == "交通部觀光署" and x["e"] >= str(TODAY)]
+    od = run("觀光署開放資料", "https://data.gov.tw/dataset/7778", lambda: parse_open_data(fetch(OPEN_DATA, timeout=120)), len)
+    res["extra"] += od if od is not None else \
+        [x for x in old.get("extra", []) if x["by"] == "觀光署開放資料" and x["e"] >= str(TODAY)]
+    res["extra"] = dedupe(res["extra"], events)
+
+    home = {"臺中市攝影學會": "https://www.taichungphoto.org.tw/", "台北攝影學會": "http://www.photo.org.tw/",
+            "新北市攝影學會": "http://www.tcps.org.tw/", "桃園攝影學會": "https://www.tps.tw/",
+            "彰化縣攝影學會": "http://www.changhuaphoto.org.tw/"}
+    for name, fn in CLUBS.items():
+        got = run(name, home[name], fn, len)
+        if got is None:
+            got = [c for c in old.get("clubs", []) if c["org"] == name]
+        res["clubs"] += [c for c in got if alive(c) and not OVERSEAS.search(c["title"])]
+    res["clubs"].sort(key=lambda c: c.get("deadline") or c.get("s") or "9999")
+
+    out = {"generated": stamp, **res, "sources": sources}
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    log("寫入", path, path.stat().st_size, "bytes；活動", len(res["extra"]), "學會", len(res["clubs"]))
+    if not any(s["ok"] for s in sources):
+        log("所有來源都失敗，沿用舊資料")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

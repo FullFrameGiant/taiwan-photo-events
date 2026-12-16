@@ -1,0 +1,60 @@
+name: 更新活動資料並發佈網頁
+
+on:
+  schedule:
+    # 每月 1 號和 15 號，UTC 02:17 = 台灣時間 10:17
+    - cron: '17 2 1,15 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # 推送檔案時只重新發佈；抓資料只在排程或手動執行時進行
+      - name: 抓取官方活動與學會公告
+        if: github.event_name != 'push'
+        run: python3 scripts/update.py
+        continue-on-error: true
+
+      - name: 把新資料存回 repo
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- data/auto.json; then
+            echo "資料沒有變動"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/auto.json
+          git commit -m "自動更新活動資料 $(TZ=Asia/Taipei date +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: 準備網頁檔案
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js .nojekyll assets data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,2195 @@
+{
+ "updated": "2026-12-16",
+ "events": [
+  {
+   "id": "ntpc-xmas",
+   "name": "新北歡樂耶誕城",
+   "cat": "light",
+   "region": "北",
+   "city": "新北市",
+   "place": "板橋車站、新北市民廣場",
+   "time": "每日 17:30–23:00 亮燈",
+   "editions": [
+    {
+     "s": "2026-11-13",
+     "e": "2026-12-27",
+     "url": "https://news.tvbs.com.tw/life/4039630",
+     "by": "TVBS 新聞"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "11-13",
+    "e": "12-27"
+   },
+   "basis": "依 2026 年展期推估",
+   "match": [
+    "新北歡樂耶誕城"
+   ],
+   "q": "新北耶誕城",
+   "photos": [
+    {
+     "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%96%B0%E5%8C%97%E8%80%B6%E8%AA%95%E5%9F%8E20251115.jpg?width=960",
+     "by": "Sinsyuan",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%8C%97%E8%80%B6%E8%AA%95%E5%9F%8E20251115.jpg",
+     "cap": "市民廣場與耶誕城主題燈飾"
+    },
+    {
+     "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2022%20Christmasland%20in%20New%20Taipei%20City%20Plaza.jpg?width=960",
+     "by": "Jiazheng0609",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:2022_Christmasland_in_New_Taipei_City_Plaza.jpg",
+     "cap": "雨天的市民廣場"
+    },
+    {
+     "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%85%85%E6%BB%BF%E8%81%96%E8%AA%95%E8%A3%9D%E9%A3%BE%E7%9A%84%E4%BA%BA%E8%A1%8C%E7%A9%BA%E6%A9%8B.jpg?width=960",
+     "by": "Jiazheng0609",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%85%85%E6%BB%BF%E8%81%96%E8%AA%95%E8%A3%9D%E9%A3%BE%E7%9A%84%E4%BA%BA%E8%A1%8C%E7%A9%BA%E6%A9%8B.jpg",
+     "cap": "人行空橋的燈飾"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 拍環境，85mm 以上拍人像與散景",
+    "set": "手持人像 f/1.8–2.8、1/125 秒以上；空景用腳架 f/8、1–4 秒",
+    "spot": "17:30 亮燈後的藍調時刻天空還有顏色，平日人較少；雨後地面有倒影",
+    "safe": "人潮多，架腳架前先看現場規定"
+   },
+   "past": []
+  },
+  {
+   "id": "liyu-light",
+   "name": "花蓮鯉魚潭水岸光影節",
+   "cat": "light",
+   "region": "東",
+   "city": "花蓮縣",
+   "place": "壽豐鄉鯉魚潭潭北遊客中心",
+   "editions": [
+    {
+     "s": "2026-11-28",
+     "e": "2027-01-31",
+     "url": "https://city.gvm.com.tw/article/134991",
+     "by": "城市學"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "11-28",
+    "e": "01-31"
+   },
+   "basis": "依 2026 年展期推估",
+   "match": [
+    "鯉魚潭水岸光影節"
+   ],
+   "q": "鯉魚潭水岸光影節",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%E8%8A%B1%E8%93%AE%E9%AF%89%E9%AD%9A%E6%BD%AD_Carp_Lake_Hualian_-_panoramio.jpg/960px-%E8%8A%B1%E8%93%AE%E9%AF%89%E9%AD%9A%E6%BD%AD_Carp_Lake_Hualian_-_panoramio.jpg",
+     "by": "lienyuan lee",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "y": "2015",
+     "page": "https://commons.wikimedia.org/wiki/File:%E8%8A%B1%E8%93%AE%E9%AF%89%E9%AD%9A%E6%BD%AD_Carp_Lake_Hualian_-_panoramio.jpg",
+     "cap": "鯉魚潭白天的湖面，可先勘查倒影角度"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 收整片湖面，70–200mm 壓縮燈光層次",
+    "set": "腳架、ISO 100–200、f/8、4–15 秒",
+    "spot": "無風時湖面倒影最完整，日落後 30 分鐘內先拍",
+    "safe": "湖邊濕滑，夜間帶頭燈"
+   },
+   "past": []
+  },
+  {
+   "id": "lishan-light",
+   "name": "台中山谷燈光節 梨山場",
+   "cat": "light",
+   "region": "中",
+   "city": "台中市",
+   "place": "和平區梨山賓館、梨山遊客中心",
+   "editions": [
+    {
+     "s": "2026-12-05",
+     "e": "2027-01-03",
+     "url": "https://city.gvm.com.tw/article/134991",
+     "by": "城市學"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-05",
+    "e": "01-03"
+   },
+   "basis": "依 2026 年展期推估",
+   "match": [
+    "山谷燈光節"
+   ],
+   "q": "梨山 山谷燈光節",
+   "photos": [],
+   "notes": {
+    "lens": "14–24mm 拍星空加燈飾，35mm 拍人像",
+    "set": "燈飾與星空亮度差大，分開曝光再合成較保險",
+    "spot": "高海拔光害少，選月光弱的晚上有機會同框星空",
+    "safe": "夜間低溫、山路可能起霧，電池多帶一顆"
+   },
+   "past": []
+  },
+  {
+   "id": "dongxing",
+   "name": "新竹東興圳光藝節",
+   "cat": "light",
+   "region": "北",
+   "city": "新竹縣",
+   "place": "竹北市東興圳公園",
+   "editions": [
+    {
+     "s": "2026-12-05",
+     "e": "2026-12-27",
+     "url": "https://city.gvm.com.tw/article/134991",
+     "by": "城市學"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-05",
+    "e": "12-27"
+   },
+   "basis": "依 2026 年展期推估",
+   "match": [
+    "東興圳光藝節"
+   ],
+   "photos": [],
+   "notes": {
+    "lens": "24–70mm",
+    "set": "腳架、f/5.6–8、1–6 秒",
+    "spot": "水圳倒影加裝置藝術，低角度貼近水面",
+    "safe": "親子多，腳架收窄避免絆倒人"
+   },
+   "past": [],
+   "q": "新竹東興圳光藝節"
+  },
+  {
+   "id": "lanyang",
+   "name": "冬戀蘭陽溫泉季",
+   "cat": "light",
+   "region": "東",
+   "city": "宜蘭縣",
+   "place": "礁溪湯圍溝溫泉公園周邊",
+   "editions": [
+    {
+     "s": "2026-12-02",
+     "e": "2027-02-21",
+     "url": "https://city.gvm.com.tw/article/134991",
+     "by": "城市學"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-02",
+    "e": "02-21"
+   },
+   "basis": "依 2026 年展期推估",
+   "match": [
+    "蘭陽溫泉季",
+    "冬戀蘭陽"
+   ],
+   "photos": [],
+   "notes": {
+    "lens": "35mm、85mm",
+    "set": "手持 1/125 秒、Auto ISO；想拍煙霧感可用側逆光",
+    "spot": "入夜氣溫低時溫泉蒸氣明顯，搭配燈飾更有氣氛",
+    "safe": "水氣重，鏡頭離開冷氣房後先回溫除霧"
+   },
+   "past": [],
+   "q": "冬戀蘭陽溫泉季"
+  },
+  {
+   "id": "longqi",
+   "name": "龍崎光節空山祭",
+   "cat": "light",
+   "region": "南",
+   "city": "台南市",
+   "place": "龍崎區虎形山公園",
+   "time": "每週一至週三及除夕休展",
+   "editions": [
+    {
+     "s": "2026-12-19",
+     "e": "2027-02-14",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081787",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-19",
+    "e": "02-14"
+   },
+   "basis": "依 2027 年展期推估",
+   "match": [
+    "龍崎光節"
+   ],
+   "q": "龍崎光節 空山祭",
+   "photos": [],
+   "notes": {
+    "lens": "16–35mm 收山林與裝置，50mm 拍細節",
+    "set": "腳架、ISO 400–800、f/4–5.6、2–10 秒",
+    "spot": "週四或週五入場最早的時段人最少",
+    "safe": "山區步道昏暗，帶頭燈並避免照到別人的長曝"
+   },
+   "past": []
+  },
+  {
+   "id": "luoshan",
+   "name": "屏東落山風藝術季",
+   "cat": "light",
+   "region": "南",
+   "city": "屏東縣",
+   "place": "車城鄉海口港",
+   "editions": [
+    {
+     "s": "2026-12-20",
+     "e": "2027-03-01",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081870",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-20",
+    "e": "03-01"
+   },
+   "basis": "依 2027 年展期推估",
+   "match": [
+    "落山風藝術季"
+   ],
+   "photos": [],
+   "notes": {
+    "lens": "16–35mm 拍大型裝置，70–200mm 拍夕陽剪影",
+    "set": "夕陽剪影對天空測光、-1 EV",
+    "spot": "面海日落，提早一小時到場選裝置與太陽的連線",
+    "safe": "風大沙多，別換鏡頭，腳架掛重物"
+   },
+   "past": [],
+   "q": "屏東落山風藝術季"
+  },
+  {
+   "id": "maolin",
+   "name": "茂林紫斑蝶越冬",
+   "cat": "nature",
+   "region": "南",
+   "city": "高雄市",
+   "place": "茂林國家風景區",
+   "editions": [
+    {
+     "s": "2026-10-31",
+     "e": "2027-03-31",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0042375",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "11-01",
+    "e": "03-31"
+   },
+   "basis": "每年 11 月到隔年 3 月",
+   "match": [
+    "賞蝶"
+   ],
+   "q": "茂林 紫斑蝶",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B613%28%E6%9D%8E%E6%A6%AE%E8%8A%B3%E6%94%9D%29_%2812943997665%29.jpg/960px-285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B613%28%E6%9D%8E%E6%A6%AE%E8%8A%B3%E6%94%9D%29_%2812943997665%29.jpg",
+     "by": "Hsu Hong Lin",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2011",
+     "page": "https://commons.wikimedia.org/wiki/File:285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B613%28%E6%9D%8E%E6%A6%AE%E8%8A%B3%E6%94%9D%29_%2812943997665%29.jpg",
+     "cap": "小紫斑蝶的藍紫色幻光"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B616%28%E5%8A%89%E5%BB%BA%E6%B9%98%E6%94%9D%29_%2831640874381%29.jpg/960px-285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B616%28%E5%8A%89%E5%BB%BA%E6%B9%98%E6%94%9D%29_%2831640874381%29.jpg",
+     "by": "Hsu Hong Lin",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2014",
+     "page": "https://commons.wikimedia.org/wiki/File:285.1%E5%B0%8F%E7%B4%AB%E6%96%91%E8%9D%B616%28%E5%8A%89%E5%BB%BA%E6%B9%98%E6%94%9D%29_%2831640874381%29.jpg",
+     "cap": "停棲時的側面"
+    }
+   ],
+   "notes": {
+    "lens": "100mm 微距或 70–200mm",
+    "set": "飛行中 1/1000 秒以上；停棲 f/5.6–8",
+    "spot": "晴朗的上午最活躍，幻光要調整角度才會出現",
+    "safe": "請留在步道上，不拍打樹枝趕蝶"
+   },
+   "past": []
+  },
+  {
+   "id": "taipei101",
+   "name": "台北 101 跨年煙火",
+   "cat": "firework",
+   "region": "北",
+   "city": "台北市",
+   "place": "信義區、市民廣場周邊",
+   "editions": [
+    {
+     "s": "2026-12-31",
+     "e": "2027-01-01",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081802",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "12-31",
+    "e": "01-01"
+   },
+   "basis": "每年固定",
+   "match": [
+    "臺北最HIGH新年城",
+    "台北最HIGH新年城"
+   ],
+   "q": "台北101跨年煙火",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2021_Taipei_101_Fireworks_%2850786811807%29.jpg/960px-2021_Taipei_101_Fireworks_%2850786811807%29.jpg",
+     "by": "Artemas Liu",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:2021_Taipei_101_Fireworks_%2850786811807%29.jpg",
+     "cap": "2021 年跨年煙火"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/New_Year_Fireworks_2021%2C_Taipei%3B_January_2021_%2803%29.jpg/960px-New_Year_Fireworks_2021%2C_Taipei%3B_January_2021_%2803%29.jpg",
+     "by": "wongwt",
+     "lic": "CC BY-SA 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:New_Year_Fireworks_2021%2C_Taipei%3B_January_2021_%2803%29.jpg",
+     "cap": "遠景收進城市天際線"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Taipei_101_Firework_2020_%2849310670333%29.jpg/960px-Taipei_101_Firework_2020_%2849310670333%29.jpg",
+     "by": "Artemas Liu",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:Taipei_101_Firework_2020_%2849310670333%29.jpg",
+     "cap": "直幅構圖"
+    }
+   ],
+   "notes": {
+    "lens": "近拍 14–24mm，山上 70–200mm",
+    "set": "B 快門、ISO 100、f/11–16，單張 2–4 秒，搭配黑卡控制亮度",
+    "spot": "象山、虎山步道等高處下午就會卡滿；先看風向，煙往鏡頭飄就會遮住",
+    "safe": "散場人潮多，手機先開好離線地圖"
+   },
+   "past": []
+  },
+  {
+   "id": "cypress",
+   "name": "落羽松轉紅",
+   "cat": "flower",
+   "region": "中",
+   "city": "全台",
+   "place": "台中后里泰安、桃園大溪、宜蘭安農溪等",
+   "rule": {
+    "t": "md",
+    "s": "12-01",
+    "e": "01-31"
+   },
+   "basis": "各地花季整理：主要在 12 月到 1 月，依氣溫變動",
+   "src": "https://travel.yam.com/article/136847",
+   "q": "落羽松",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2021_Taxodium_distichum_of_the_LuoYuSong_Road%2C_Daxi_i.jpg/960px-2021_Taxodium_distichum_of_the_LuoYuSong_Road%2C_Daxi_i.jpg",
+     "by": "Taiwankengo",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:2021_Taxodium_distichum_of_the_LuoYuSong_Road%2C_Daxi_i.jpg",
+     "cap": "桃園大溪落羽松路"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%E7%94%B0%E5%BF%83%E8%90%BD%E7%BE%BD%E6%9D%BE.jpg/960px-%E7%94%B0%E5%BF%83%E8%90%BD%E7%BE%BD%E6%9D%BE.jpg",
+     "by": "創作者：莊文生;林冠旻。貢獻者：宜蘭縣政府文化局",
+     "lic": "CC BY 3.0 tw",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0/tw/deed.en",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:%E7%94%B0%E5%BF%83%E8%90%BD%E7%BE%BD%E6%9D%BE.jpg",
+     "cap": "宜蘭安農溪田心橋"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 壓縮樹林，24mm 拍水面倒影",
+    "set": "f/8、偏光鏡去反光，曝光 -0.3 EV 保留紅色",
+    "spot": "清晨無風有倒影，逆光時樹葉會透光",
+    "safe": "多處是私人農地，先確認是否開放"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "plum",
+   "name": "梅花季",
+   "cat": "flower",
+   "region": "中",
+   "city": "南投縣",
+   "place": "信義鄉風櫃斗、烏松崙；桃園角板山；嘉義梅山",
+   "rule": {
+    "t": "md",
+    "s": "12-25",
+    "e": "02-05"
+   },
+   "basis": "信義鄉多在 12 月底到 1 月，角板山與梅山可到 2 月中",
+   "src": "https://roundtw.com/nature/seasonal-bloom.html",
+   "q": "梅花 風櫃斗",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%E6%B8%85%E5%A4%A7%E6%A2%85%E5%9C%92_2.jpg/960px-%E6%B8%85%E5%A4%A7%E6%A2%85%E5%9C%92_2.jpg",
+     "by": "Rick888chen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E5%A4%A7%E6%A2%85%E5%9C%92_2.jpg",
+     "cap": "新竹清大梅園"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Plum_blossoms_in_the_Rose_Garden%2C_Shilin_Official_Residence-04.2025-01-07.jpg/960px-Plum_blossoms_in_the_Rose_Garden%2C_Shilin_Official_Residence-04.2025-01-07.jpg",
+     "by": "阿道",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:Plum_blossoms_in_the_Rose_Garden%2C_Shilin_Official_Residence-04.2025-01-07.jpg",
+     "cap": "台北士林官邸"
+    }
+   ],
+   "notes": {
+    "lens": "85–200mm 取局部，100mm 微距拍花蕊",
+    "set": "白花加 +0.7 EV，f/2.8–4 讓背景乾淨",
+    "spot": "清晨山嵐加側逆光，深色樹幹當背景",
+    "safe": "花期假日有路段管制，越早上山越好"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "hehuan-snow",
+   "name": "合歡山雪季",
+   "cat": "nature",
+   "region": "中",
+   "city": "南投縣",
+   "place": "台 14 甲線武嶺、合歡山",
+   "rule": {
+    "t": "md",
+    "s": "01-01",
+    "e": "03-01"
+   },
+   "basis": "依 2026 年雪季交管期間推估，實際下雪要等寒流加水氣",
+   "src": "https://saao.nantou.gov.tw/news-detail138-3.htm",
+   "past": [
+    [
+     "2026-01-01",
+     "2026-03-01"
+    ]
+   ],
+   "q": "合歡山 雪景",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hehuanshan-Huang_Chung_Yu-202403.jpg/960px-Hehuanshan-Huang_Chung_Yu-202403.jpg",
+     "by": "Huang Chung Yu",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2018",
+     "page": "https://commons.wikimedia.org/wiki/File:Hehuanshan-Huang_Chung_Yu-202403.jpg",
+     "cap": "合歡主峰結冰的氣象儀器"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 拍稜線，70–200mm 拍遠山",
+    "set": "雪地加 +1 到 +1.7 EV，RAW 拍攝再調白平衡",
+    "spot": "日出前到武嶺，天亮後雪面開始反光",
+    "safe": "結冰時要掛雪鏈且可能夜間封路，前一天下午查路況；防寒並留意高山症"
+   },
+   "editions": [],
+   "match": []
+  },
+  {
+   "id": "ncnu-sakura",
+   "name": "暨大櫻花季",
+   "cat": "flower",
+   "region": "中",
+   "city": "南投縣",
+   "place": "埔里鎮暨南國際大學",
+   "editions": [
+    {
+     "s": "2027-01-21",
+     "e": "2027-03-01",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082066",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "01-21",
+    "e": "03-01"
+   },
+   "basis": "依 2027 年活動期間推估",
+   "match": [
+    "暨大櫻花季"
+   ],
+   "photos": [],
+   "notes": {
+    "lens": "35mm 拍人像，70–200mm 壓縮花道",
+    "set": "f/2.8–4、1/250 秒",
+    "spot": "校園開闊，早上順光、傍晚逆光各有味道",
+    "safe": "校園內停車依指示，不攀折花枝"
+   },
+   "past": [],
+   "q": "暨大櫻花季"
+  },
+  {
+   "id": "khh-lantern",
+   "name": "高雄燈會",
+   "cat": "light",
+   "region": "南",
+   "city": "高雄市",
+   "place": "愛河灣一帶",
+   "editions": [
+    {
+     "s": "2027-01-23",
+     "e": "2027-02-14",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082070",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "01-23",
+    "e": "02-14"
+   },
+   "basis": "依 2027 年展期推估",
+   "match": [
+    "高雄燈會"
+   ],
+   "q": "高雄燈會 愛河灣",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kaohsiung_Music_Center_and_Lingyaliao_Railroad_Bridge_lit_with_Ukrainian_flag_colors_during_2022_Taiwan_Lantern_Festival_%28cropped%29.jpg/960px-Kaohsiung_Music_Center_and_Lingyaliao_Railroad_Bridge_lit_with_Ukrainian_flag_colors_during_2022_Taiwan_Lantern_Festival_%28cropped%29.jpg",
+     "by": "Tiouraren (Y.-C. Tsai)",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaohsiung_Music_Center_and_Lingyaliao_Railroad_Bridge_lit_with_Ukrainian_flag_colors_during_2022_Taiwan_Lantern_Festival_%28cropped%29.jpg",
+     "cap": "2022 年燈會期間的高雄流行音樂中心"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 收愛河灣，70–200mm 拍對岸",
+    "set": "腳架、f/8、2–10 秒；無人機秀改 1–2 秒連拍",
+    "spot": "對岸拍倒影，藍調時刻最好",
+    "safe": "連假人潮多，搭輕軌較方便"
+   },
+   "past": []
+  },
+  {
+   "id": "jiuzu-sakura",
+   "name": "九族櫻花祭",
+   "cat": "flower",
+   "region": "中",
+   "city": "南投縣",
+   "place": "魚池鄉九族文化村",
+   "editions": [
+    {
+     "s": "2027-01-30",
+     "e": "2027-03-07",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082069",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "01-30",
+    "e": "03-07"
+   },
+   "basis": "依 2027 年活動期間推估",
+   "match": [
+    "九族櫻花祭"
+   ],
+   "photos": [],
+   "past": [
+    [
+     "2026-01-31",
+     "2026-03-08"
+    ]
+   ],
+   "notes": {
+    "lens": "35mm、85mm；夜櫻帶大光圈",
+    "set": "夜櫻 f/1.8–2.8、1/125 秒、ISO 1600–3200",
+    "spot": "夜櫻有打燈，天剛暗時層次最好",
+    "safe": "需購票入園，夜櫻日期另看官方公告"
+   },
+   "q": "九族櫻花祭"
+  },
+  {
+   "id": "wuling-sakura",
+   "name": "武陵農場櫻花季",
+   "cat": "flower",
+   "region": "中",
+   "city": "台中市",
+   "place": "和平區武陵農場",
+   "time": "管制期間需通行證或搭大眾運輸",
+   "editions": [
+    {
+     "s": "2027-02-13",
+     "e": "2027-03-01",
+     "url": "https://travel.ettoday.net/article/3263470.htm",
+     "by": "ETtoday 旅遊雲"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "02-13",
+    "e": "03-01"
+   },
+   "basis": "依 2027 年管制期間推估",
+   "match": [
+    "武陵農場櫻花季"
+   ],
+   "past": [
+    [
+     "2026-02-13",
+     "2026-03-01"
+    ]
+   ],
+   "q": "武陵農場 櫻花",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%E6%AD%A6%E9%99%B5%E6%AB%BB%E8%8A%B1%28%E6%AD%A6%E9%99%B5%E8%B7%AF%29.jpg/960px-%E6%AD%A6%E9%99%B5%E6%AB%BB%E8%8A%B1%28%E6%AD%A6%E9%99%B5%E8%B7%AF%29.jpg",
+     "by": "國軍退除役官兵輔導委員會武陵農場",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2012",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%99%B5%E6%AB%BB%E8%8A%B1%28%E6%AD%A6%E9%99%B5%E8%B7%AF%29.jpg",
+     "cap": "武陵路的櫻花"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cherry_blossoms_and_tour_buses_at_Wuling_Farm_20220209.jpg/960px-Cherry_blossoms_and_tour_buses_at_Wuling_Farm_20220209.jpg",
+     "by": "Masatada Ho",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_and_tour_buses_at_Wuling_Farm_20220209.jpg",
+     "cap": "花季的園區道路"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 壓縮粉色花海，24mm 帶溪流",
+    "set": "f/4–8，粉色花加 +0.3 到 +0.7 EV",
+    "spot": "住園內可拍清晨無人的花道與山嵐",
+    "safe": "沒有通行證的車輛不能入園，先訂房或專車"
+   }
+  },
+  {
+   "id": "yms-flower",
+   "name": "陽明山花季",
+   "cat": "flower",
+   "region": "北",
+   "city": "台北市",
+   "place": "陽明公園、花鐘一帶",
+   "rule": {
+    "t": "md",
+    "s": "02-06",
+    "e": "03-15"
+   },
+   "basis": "依 2026 年花季日期推估",
+   "past": [
+    [
+     "2026-02-06",
+     "2026-03-15"
+    ]
+   ],
+   "src": "https://vivianexplore.tw/yangmingshan-flower-festival/",
+   "match": [
+    "陽明山花季"
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/%E4%BA%8C%E9%9B%B6%E4%B8%80%E4%BA%94%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%B1%E5%AD%A3_2015_Yangmingshan_Flower_Festival_-_panoramio.jpg/960px-%E4%BA%8C%E9%9B%B6%E4%B8%80%E4%BA%94%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%B1%E5%AD%A3_2015_Yangmingshan_Flower_Festival_-_panoramio.jpg",
+     "by": "lienyuan lee",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "y": "2015",
+     "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E9%9B%B6%E4%B8%80%E4%BA%94%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%B1%E5%AD%A3_2015_Yangmingshan_Flower_Festival_-_panoramio.jpg",
+     "cap": "2015 年陽明山花季"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm、100mm 微距",
+    "set": "陰天 f/4、1/250 秒，用濕潤的深色背景襯花",
+    "spot": "平日清晨上山，花鐘與小隱潭周邊",
+    "safe": "假日有上山管制，搭花季專車"
+   },
+   "editions": [],
+   "q": "陽明山花季"
+  },
+  {
+   "id": "miaoli-dragon",
+   "name": "苗栗火旁龍",
+   "cat": "folk",
+   "region": "中",
+   "city": "苗栗縣",
+   "place": "苗栗市玉清宮、河濱公園",
+   "rule": {
+    "t": "lny",
+    "a": 8,
+    "b": 16
+   },
+   "basis": "依往年從正月初九點睛到正月十七化龍返天推估；觀光署目前列「2027 年時間未定」",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082078",
+   "past": [
+    [
+     "2026-02-25",
+     "2026-03-05"
+    ],
+    [
+     "2025-02-06",
+     "2025-02-14"
+    ]
+   ],
+   "match": [
+    "苗栗火旁龍",
+    "苗栗𪹚龍"
+   ],
+   "q": "苗栗𪹚龍",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Taiwan_Bombing_Dragon-3.jpg/960px-Taiwan_Bombing_Dragon-3.jpg",
+     "by": "Zioenfu",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Taiwan_Bombing_Dragon-3.jpg",
+     "cap": "炮陣中的舞龍"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Dragon_in_The_Spark.jpg/960px-Dragon_in_The_Spark.jpg",
+     "by": "Doug Yao",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Dragon_in_The_Spark.jpg",
+     "cap": "火花與龍身"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/%E8%8B%97%E6%A0%97%E5%85%83%E5%AE%B5%E7%AF%80%E7%81%AB%E6%97%81%E9%BE%8D%E6%B0%91%E4%BF%97%E6%85%B6%E5%85%B8%E6%B4%BB%E5%8B%95.jpg/960px-%E8%8B%97%E6%A0%97%E5%85%83%E5%AE%B5%E7%AF%80%E7%81%AB%E6%97%81%E9%BE%8D%E6%B0%91%E4%BF%97%E6%85%B6%E5%85%B8%E6%B4%BB%E5%8B%95.jpg",
+     "by": "Vickie399鄭惠霙",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:%E8%8B%97%E6%A0%97%E5%85%83%E5%AE%B5%E7%AF%80%E7%81%AB%E6%97%81%E9%BE%8D%E6%B0%91%E4%BF%97%E6%85%B6%E5%85%B8%E6%B4%BB%E5%8B%95.jpg",
+     "cap": "夜間火旁龍"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 最靈活，70–200mm 可站遠一點",
+    "set": "凍結火花 1/500 秒、ISO 3200；拍火花軌跡改 1/15–1/4 秒",
+    "spot": "先找到舞龍的進場方向與風向，站上風處煙較少",
+    "safe": "護目鏡、口罩、耳塞、棉質長袖與帽子；鏡頭加保護鏡，機身包防火布"
+   },
+   "editions": []
+  },
+  {
+   "id": "yanshui",
+   "name": "鹽水蜂炮",
+   "cat": "folk",
+   "region": "南",
+   "city": "台南市",
+   "place": "鹽水區武廟周邊",
+   "editions": [
+    {
+     "s": "2027-02-19",
+     "e": "2027-02-20",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081961",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "lny",
+    "a": 13,
+    "b": 14
+   },
+   "basis": "固定在元宵節前一天與當天",
+   "match": [
+    "鹽水蜂炮"
+   ],
+   "photos": [
+    {
+     "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Yanshui%20Beehive%20Fireworks%20Festival.jpg?width=960",
+     "by": "YULINGTENG",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Yanshui_Beehive_Fireworks_Festival.jpg",
+     "cap": "蜂炮齊發的瞬間"
+    },
+    {
+     "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Yanshui%20Beehive%20Fireworks%20Festival%20in%20Taiwan.jpg?width=960",
+     "by": "YULINGTENG",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Yanshui_Beehive_Fireworks_Festival_in_Taiwan.jpg",
+     "cap": "人群與炮城"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm，或 16–35mm 近拍",
+    "set": "人與炮火 1/250–1/500 秒；光軌 1/2–2 秒、f/11",
+    "spot": "先看炮城位置與施放時間表，在外圍找退路",
+    "safe": "必穿全罩安全帽、厚外套、手套、護頸，毛巾塞住頸部縫隙；相機用濕毛巾或防火布包覆"
+   },
+   "past": [],
+   "q": "鹽水蜂炮"
+  },
+  {
+   "id": "yuejin",
+   "name": "月津港燈節",
+   "cat": "light",
+   "region": "南",
+   "city": "台南市",
+   "place": "鹽水區月津港親水公園",
+   "time": "2026 年為 17:30–23:00",
+   "rule": {
+    "t": "lny",
+    "a": -10,
+    "b": 19
+   },
+   "basis": "依 2026 年從除夕前約 10 天展到元宵後推估；觀光署目前列「2027 年時間未定」",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082071",
+   "past": [
+    [
+     "2026-02-07",
+     "2026-03-08"
+    ]
+   ],
+   "match": [
+    "月津港燈節"
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Yuejin_Lantern_Festival%2C_Yanshui%2C_Tainan_%28Taiwan%29.jpg/960px-Yuejin_Lantern_Festival%2C_Yanshui%2C_Tainan_%28Taiwan%29.jpg",
+     "by": "Mk2010",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2016",
+     "page": "https://commons.wikimedia.org/wiki/File:Yuejin_Lantern_Festival%2C_Yanshui%2C_Tainan_%28Taiwan%29.jpg",
+     "cap": "2016 年水面燈區"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/2020%E6%9C%88%E6%B4%A5%E6%B8%AF%E7%87%88%E7%AF%80_%E7%B7%9A%E4%BB%A3%E5%85%89%E6%99%AF.jpg/960px-2020%E6%9C%88%E6%B4%A5%E6%B8%AF%E7%87%88%E7%AF%80_%E7%B7%9A%E4%BB%A3%E5%85%89%E6%99%AF.jpg",
+     "by": "月亮灣",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:2020%E6%9C%88%E6%B4%A5%E6%B8%AF%E7%87%88%E7%AF%80_%E7%B7%9A%E4%BB%A3%E5%85%89%E6%99%AF.jpg",
+     "cap": "2020 年「線代光景」"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 拍水岸，50mm 拍裝置",
+    "set": "腳架、ISO 100–200、f/8、2–8 秒，加偏光鏡控制倒影",
+    "spot": "可與鹽水蜂炮安排同一趟；船屋區較早熄燈",
+    "safe": "水岸步道窄，避開人潮高峰架腳架"
+   },
+   "editions": [],
+   "q": "月津港燈節"
+  },
+  {
+   "id": "handan",
+   "name": "台東炸寒單",
+   "cat": "folk",
+   "region": "東",
+   "city": "台東縣",
+   "place": "台東市區、南京路市民廣場",
+   "rule": {
+    "t": "lny",
+    "a": 14,
+    "b": 15
+   },
+   "basis": "依元宵節與隔天推估，場次與路線由縣府公告",
+   "src": "https://taitung-travel.com/guides/taitung-yuanxiao-handan",
+   "past": [
+    [
+     "2026-03-03",
+     "2026-03-04"
+    ]
+   ],
+   "q": "炸寒單",
+   "match": [
+    "炸寒單"
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/HANDAN03.jpg/960px-HANDAN03.jpg",
+     "by": "Yake2434",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:HANDAN03.jpg",
+     "cap": "炮火中的肉身寒單"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/HANDAN01.jpg/960px-HANDAN01.jpg",
+     "by": "Yake2434",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:HANDAN01.jpg",
+     "cap": "抬轎繞行"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/28A3022.jpg/960px-28A3022.jpg",
+     "by": "Mhnler",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2024",
+     "page": "https://commons.wikimedia.org/wiki/File:28A3022.jpg",
+     "cap": "竹南的炸寒單，同題材參考"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 從外圍拍最安全，24–70mm 需進內圈",
+    "set": "1/500 秒以上、ISO 1600–6400，炮火亮時 -1 EV",
+    "spot": "跟著遶境路線提前一個點卡位，留意煙霧方向",
+    "safe": "護目鏡、口罩、耳塞、長袖；不要踩未爆的鞭炮"
+   },
+   "editions": []
+  },
+  {
+   "id": "pingxi",
+   "name": "平溪天燈節",
+   "cat": "folk",
+   "region": "北",
+   "city": "新北市",
+   "place": "平溪國中、十分廣場",
+   "editions": [
+    {
+     "s": "2027-02-20",
+     "e": "2027-02-27",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081958",
+     "by": "交通部觀光署",
+     "days": [
+      "2027-02-20",
+      "2027-02-27"
+     ]
+    }
+   ],
+   "rule": {
+    "t": "lny",
+    "a": 14,
+    "b": 14
+   },
+   "basis": "依元宵節推估，另一場日期以新北市公告為準",
+   "past": [
+    [
+     "2026-02-27",
+     "2026-03-03"
+    ]
+   ],
+   "match": [
+    "平溪天燈節"
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pingxi_Sky_Lantern_Festival_2014_in_Taiwan_-_12431390893.jpg/960px-Pingxi_Sky_Lantern_Festival_2014_in_Taiwan_-_12431390893.jpg",
+     "by": "Jirka Matousek",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2014",
+     "page": "https://commons.wikimedia.org/wiki/File:Pingxi_Sky_Lantern_Festival_2014_in_Taiwan_-_12431390893.jpg",
+     "cap": "天燈齊放"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/SkyLanternFestivalPic.jpg/960px-SkyLanternFestivalPic.jpg",
+     "by": "Mathgeek1978",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2024",
+     "page": "https://commons.wikimedia.org/wiki/File:SkyLanternFestivalPic.jpg",
+     "cap": "2024 年平溪天燈節"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%801_%E9%84%AD%E6%83%A0%E9%9C%99.jpg/960px-%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%801_%E9%84%AD%E6%83%A0%E9%9C%99.jpg",
+     "by": "Vickie399 鄭惠霙",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%801_%E9%84%AD%E6%83%A0%E9%9C%99.jpg",
+     "cap": "2023 年平溪天燈節"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 拍人與燈，70–200mm 拍滿天天燈",
+    "set": "升空瞬間 1/60–1/125 秒、f/2.8、ISO 1600–3200",
+    "spot": "分波施放，第一波先測曝光，第二波再認真拍",
+    "safe": "道路管制，搭接駁車或台鐵平溪線；山區常下雨，帶雨具"
+   },
+   "q": "平溪天燈節"
+  },
+  {
+   "id": "tw-lantern",
+   "name": "台灣燈會在苗栗",
+   "cat": "light",
+   "region": "中",
+   "city": "苗栗縣",
+   "place": "後龍鎮高鐵苗栗站旁",
+   "time": "2/20 晚間 7 點開燈",
+   "editions": [
+    {
+     "s": "2027-02-20",
+     "e": "2027-03-07",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0044672",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "lny",
+    "a": 14,
+    "b": 29
+   },
+   "basis": "從元宵節起約兩週，隔年主辦縣市會更換",
+   "match": [
+    "台灣燈會"
+   ],
+   "q": "台灣燈會",
+   "next": {
+    "name": "台灣燈會",
+    "city": "主辦縣市待公告",
+    "place": "每年由不同縣市主辦",
+    "region": "全"
+   },
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/2015_Taiwan_Lantern_Festival_10.jpg/960px-2015_Taiwan_Lantern_Festival_10.jpg",
+     "by": "曾 成訓",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2015",
+     "page": "https://commons.wikimedia.org/wiki/File:2015_Taiwan_Lantern_Festival_10.jpg",
+     "cap": "2015 年台灣燈會"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/2020%E5%8F%B0%E7%81%A3%E7%87%88%E6%9C%83%E5%9C%A8%E5%8F%B0%E4%B8%AD_%E5%85%89%E4%B9%8B%E6%A8%B9_%E9%81%A0%E7%85%A7.jpg/960px-2020%E5%8F%B0%E7%81%A3%E7%87%88%E6%9C%83%E5%9C%A8%E5%8F%B0%E4%B8%AD_%E5%85%89%E4%B9%8B%E6%A8%B9_%E9%81%A0%E7%85%A7.jpg",
+     "by": "Clay Estranger",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:2020%E5%8F%B0%E7%81%A3%E7%87%88%E6%9C%83%E5%9C%A8%E5%8F%B0%E4%B8%AD_%E5%85%89%E4%B9%8B%E6%A8%B9_%E9%81%A0%E7%85%A7.jpg",
+     "cap": "2020 年「光之樹」"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/2015_Taiwan_Lantern_Festival_03.jpg/960px-2015_Taiwan_Lantern_Festival_03.jpg",
+     "by": "曾 成訓",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2015",
+     "page": "https://commons.wikimedia.org/wiki/File:2015_Taiwan_Lantern_Festival_03.jpg",
+     "cap": "2015 年燈區"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 拍主燈，70–200mm 避開人潮取局部",
+    "set": "腳架 f/8、1–4 秒；手持 f/2.8、1/60 秒",
+    "spot": "亮燈前先卡主燈正面，平日晚上人較少",
+    "safe": "高鐵站旁，搭高鐵最省事"
+   },
+   "past": []
+  },
+  {
+   "id": "tpe-lantern",
+   "name": "台北燈節",
+   "cat": "light",
+   "region": "北",
+   "city": "台北市",
+   "place": "2026 年在花博公園與西門町",
+   "rule": {
+    "t": "lny",
+    "a": 8,
+    "b": 26
+   },
+   "basis": "依 2026 年展期相對春節的位置推估，地點以當年公告為準",
+   "src": "https://news.tvbs.com.tw/life/3135053",
+   "past": [
+    [
+     "2026-02-25",
+     "2026-03-15"
+    ]
+   ],
+   "match": [
+    "台北燈節",
+    "臺北燈節"
+   ],
+   "photos": [],
+   "notes": {
+    "lens": "24–70mm、35mm",
+    "set": "手持 1/125 秒、f/2.8、Auto ISO 上限 6400",
+    "spot": "西門町有電車紅磚與霓虹，雨天反光更好拍",
+    "safe": "街區車流多，拍攝時留意路口"
+   },
+   "editions": [],
+   "q": "台北燈節"
+  },
+  {
+   "id": "matsu-baiming",
+   "name": "馬祖擺暝文化祭",
+   "cat": "folk",
+   "region": "離島",
+   "city": "連江縣",
+   "place": "馬祖各村廟宇",
+   "rule": {
+    "t": "lny",
+    "a": 12,
+    "b": 16
+   },
+   "basis": "依元宵節前後推估；觀光署目前列「2027 年時間未定」",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082080",
+   "match": [
+    "馬祖擺暝"
+   ],
+   "photos": [],
+   "q": "馬祖擺暝",
+   "notes": {
+    "lens": "24–70mm、35mm 大光圈",
+    "set": "夜間遶境 1/125 秒、f/2、ISO 3200–6400",
+    "spot": "各村日期不同，先問當地廟方行程再排",
+    "safe": "冬季霧與風浪影響交通，行程留彈性"
+   },
+   "editions": [],
+   "past": []
+  },
+  {
+   "id": "alishan-sakura",
+   "name": "阿里山花季",
+   "cat": "flower",
+   "region": "南",
+   "city": "嘉義縣",
+   "place": "阿里山國家森林遊樂區",
+   "rule": {
+    "t": "md",
+    "s": "03-10",
+    "e": "04-10"
+   },
+   "basis": "依 2026 年花季日期推估",
+   "past": [
+    [
+     "2026-03-10",
+     "2026-04-10"
+    ]
+   ],
+   "src": "https://tctimewalk.com/blog/taichung-cherry-blossom-2027",
+   "match": [
+    "阿里山花季"
+   ],
+   "q": "阿里山 櫻花 小火車",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Alishan_National_Forest_Recreation_Area-Train_and_Sakura_%28Huaiwun%29.jpg/960px-Alishan_National_Forest_Recreation_Area-Train_and_Sakura_%28Huaiwun%29.jpg",
+     "by": "Huaiwun",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Alishan_National_Forest_Recreation_Area-Train_and_Sakura_%28Huaiwun%29.jpg",
+     "cap": "小火車與櫻花"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 拍火車與花，24–70mm 拍派出所前",
+    "set": "火車進站 1/250 秒以上、f/5.6",
+    "spot": "先查火車時刻再卡位，吉野櫻多在 3 月中下旬",
+    "safe": "拍攝時不跨越鐵軌與警戒線"
+   },
+   "editions": []
+  },
+  {
+   "id": "calla",
+   "name": "竹子湖海芋季",
+   "cat": "flower",
+   "region": "北",
+   "city": "台北市",
+   "place": "陽明山竹子湖",
+   "rule": {
+    "t": "md",
+    "s": "03-13",
+    "e": "04-26"
+   },
+   "basis": "依 2026 年活動日期推估",
+   "past": [
+    [
+     "2026-03-13",
+     "2026-04-26"
+    ]
+   ],
+   "src": "https://www.travel.taipei/zh-tw/news/details/67354",
+   "match": [
+    "海芋季"
+   ],
+   "q": "竹子湖海芋",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Zhuzihu_Calla_Lily_Fields_%E7%AB%B9%E4%BB%94%E6%B9%96%E6%B5%B7%E8%8A%8B%E7%94%B0_-_panoramio.jpg/960px-Zhuzihu_Calla_Lily_Fields_%E7%AB%B9%E4%BB%94%E6%B9%96%E6%B5%B7%E8%8A%8B%E7%94%B0_-_panoramio.jpg",
+     "by": "lienyuan lee",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Zhuzihu_Calla_Lily_Fields_%E7%AB%B9%E4%BB%94%E6%B9%96%E6%B5%B7%E8%8A%8B%E7%94%B0_-_panoramio.jpg",
+     "cap": "竹子湖海芋田"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/The_Jhuzihhu_calla_lilies_Tian_at_one_corner.jpg/960px-The_Jhuzihhu_calla_lilies_Tian_at_one_corner.jpg",
+     "by": "CCY18999",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2013",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Jhuzihhu_calla_lilies_Tian_at_one_corner.jpg",
+     "cap": "田埂間的海芋"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 拍田景，100mm 拍單朵",
+    "set": "白花加 +0.7 EV，陰天 f/4、1/250 秒",
+    "spot": "清晨有霧的機率高，採花園區需付費",
+    "safe": "假日 8:00–15:00 有上山管制"
+   },
+   "editions": []
+  },
+  {
+   "id": "hawk",
+   "name": "八卦山賞鷹",
+   "cat": "nature",
+   "region": "中",
+   "city": "彰化縣",
+   "place": "八卦山風景區",
+   "rule": {
+    "t": "md",
+    "s": "03-15",
+    "e": "04-15"
+   },
+   "basis": "灰面鵟鷹每年三月到四月過境",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081963",
+   "match": [
+    "八卦山賞鷹"
+   ],
+   "q": "灰面鵟鷹 八卦山",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Butastur_indicus_26388450.jpg/960px-Butastur_indicus_26388450.jpg",
+     "by": "Chung-Yen",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2018",
+     "page": "https://commons.wikimedia.org/wiki/File:Butastur_indicus_26388450.jpg",
+     "cap": "灰面鵟鷹"
+    }
+   ],
+   "notes": {
+    "lens": "400–600mm",
+    "set": "1/2000 秒以上、連拍、追蹤對焦，逆光加 +1 EV",
+    "spot": "上午起鷹、傍晚落鷹，晴天氣流好時數量多",
+    "safe": "不用閃光燈，不放無人機"
+   },
+   "editions": [],
+   "past": []
+  },
+  {
+   "id": "neimen",
+   "name": "內門宋江陣",
+   "cat": "folk",
+   "region": "南",
+   "city": "高雄市",
+   "place": "內門區順賢宮、紫竹寺、南海紫竹寺",
+   "editions": [
+    {
+     "s": "2027-03-27",
+     "e": "2027-04-03",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082084",
+     "by": "交通部觀光署"
+    }
+   ],
+   "rule": {
+    "t": "md",
+    "s": "03-27",
+    "e": "04-03"
+   },
+   "basis": "依 2027 年日期推估，常配合觀音佛祖誕辰",
+   "match": [
+    "內門宋江陣"
+   ],
+   "photos": [],
+   "q": "內門宋江陣",
+   "notes": {
+    "lens": "70–200mm 拍動作，24mm 拍陣式",
+    "set": "1/1000 秒凍結兵器，1/30 秒拍動態模糊",
+    "spot": "先看節目表，站在陣頭正面的低角度",
+    "safe": "兵器揮舞範圍大，不越過場邊線"
+   },
+   "past": []
+  },
+  {
+   "id": "blue-tears",
+   "name": "馬祖藍眼淚",
+   "cat": "nature",
+   "region": "離島",
+   "city": "連江縣",
+   "place": "南竿、北竿、東引等海岸",
+   "rule": {
+    "t": "md",
+    "s": "04-01",
+    "e": "06-30"
+   },
+   "basis": "馬祖風管處說明每年 4 月起出沒，4–6 月最好發",
+   "src": "https://health.tvbs.com.tw/life/362136",
+   "q": "馬祖 藍眼淚",
+   "match": [],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Blue_Tears_in_the_Matsu_Islands.jpg/960px-Blue_Tears_in_the_Matsu_Islands.jpg",
+     "by": "e_ella",
+     "lic": "CC BY-SA 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "y": "2014",
+     "page": "https://commons.wikimedia.org/wiki/File:Blue_Tears_in_the_Matsu_Islands.jpg",
+     "cap": "馬祖海岸的藍眼淚"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%E5%82%B3%E8%AA%AA%E4%B8%AD%E7%9A%84%E8%97%8D%E7%9C%BC%E6%B7%9A.jpg/960px-%E5%82%B3%E8%AA%AA%E4%B8%AD%E7%9A%84%E8%97%8D%E7%9C%BC%E6%B7%9A.jpg",
+     "by": "e_ella",
+     "lic": "CC BY-SA 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "y": "2014",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%82%B3%E8%AA%AA%E4%B8%AD%E7%9A%84%E8%97%8D%E7%9C%BC%E6%B7%9A.jpg",
+     "cap": "同一晚的另一個角度"
+    }
+   ],
+   "notes": {
+    "lens": "14–24mm f/2.8",
+    "set": "ISO 3200–6400、f/2.8、10–20 秒，先手動對焦在遠方燈光",
+    "spot": "選無月光、南風、漲潮的夜晚，多住幾晚機會大",
+    "safe": "海岸濕滑，不單獨行動；4 月常有霧影響航班"
+   },
+   "editions": [],
+   "past": []
+  },
+  {
+   "id": "baishatun",
+   "name": "白沙屯媽祖進香",
+   "cat": "folk",
+   "region": "中",
+   "city": "苗栗縣",
+   "place": "通霄白沙屯拱天宮到北港朝天宮",
+   "tbd": {
+    "s": "2027-02-20",
+    "e": "2027-05-31",
+    "text": "擲筊決定，近年從 2 月到 5 月都有"
+   },
+   "basis": "每年由擲筊決定，沒有固定日期；2026 年是 4/12–4/20",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082088",
+   "past": [
+    [
+     "2026-04-12",
+     "2026-04-20"
+    ]
+   ],
+   "match": [
+    "白沙屯拱天宮媽祖",
+    "白沙屯媽祖"
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Baishatun_Mazu_Pilgrimage_in_Taiwan.jpg/960px-Baishatun_Mazu_Pilgrimage_in_Taiwan.jpg",
+     "by": "YULINGTENG",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Baishatun_Mazu_Pilgrimage_in_Taiwan.jpg",
+     "cap": "進香隊伍與神轎"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Baishatun_Mazu_pilgrimage.jpg/960px-Baishatun_Mazu_pilgrimage.jpg",
+     "by": "HSUAN CHI CHANG",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Baishatun_Mazu_pilgrimage.jpg",
+     "cap": "信眾與神轎"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%E4%B9%99%E5%B7%B3%E5%B9%B4%E7%99%BD%E6%B2%99%E5%B1%AF%E5%AA%BD%E7%A5%96%E9%80%B2%E9%A6%99_%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE_%E7%A9%BA%E4%B8%AD%E9%A3%9B%E8%A1%8C%E8%A8%98%E9%8C%84.jpg/960px-%E4%B9%99%E5%B7%B3%E5%B9%B4%E7%99%BD%E6%B2%99%E5%B1%AF%E5%AA%BD%E7%A5%96%E9%80%B2%E9%A6%99_%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE_%E7%A9%BA%E4%B8%AD%E9%A3%9B%E8%A1%8C%E8%A8%98%E9%8C%84.jpg",
+     "by": "Guan Zhen Chen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:%E4%B9%99%E5%B7%B3%E5%B9%B4%E7%99%BD%E6%B2%99%E5%B1%AF%E5%AA%BD%E7%A5%96%E9%80%B2%E9%A6%99_%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE_%E7%A9%BA%E4%B8%AD%E9%A3%9B%E8%A1%8C%E8%A8%98%E9%8C%84.jpg",
+     "cap": "2025 年抵達北港朝天宮"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 一鏡到底，輕裝為主",
+    "set": "白天 1/500 秒、f/5.6；夜間 f/2.8、ISO 3200",
+    "spot": "路線不固定，用官方 GPS 追神轎，提前到前一個路口等",
+    "safe": "長時間步行，器材減量，不擋神轎動線"
+   },
+   "editions": [],
+   "q": "白沙屯媽祖進香"
+  },
+  {
+   "id": "dajia",
+   "name": "大甲媽祖遶境",
+   "cat": "folk",
+   "region": "中",
+   "city": "台中市",
+   "place": "大甲鎮瀾宮到新港奉天宮",
+   "rule": {
+    "t": "md",
+    "s": "04-01",
+    "e": "04-30"
+   },
+   "wide": true,
+   "basis": "每年元宵節擲筊決定起駕日；2026 年是 4/17–4/26，先抓 4 月",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082077",
+   "past": [
+    [
+     "2026-04-17",
+     "2026-04-26"
+    ]
+   ],
+   "q": "大甲媽祖遶境",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/2021%E5%A4%A7%E7%94%B2%E5%AA%BD%E7%A5%96%E9%81%B6%E5%A2%83_02.jpg/960px-2021%E5%A4%A7%E7%94%B2%E5%AA%BD%E7%A5%96%E9%81%B6%E5%A2%83_02.jpg",
+     "by": "Mazubobee",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:2021%E5%A4%A7%E7%94%B2%E5%AA%BD%E7%A5%96%E9%81%B6%E5%A2%83_02.jpg",
+     "cap": "2021 年遶境"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%E5%A4%A7%E7%94%B2%E5%AA%BD%E4%B9%9D%E5%A4%A9%E5%85%AB%E5%A4%9C%E9%81%B6%E5%A2%83%E6%B4%BB%E5%8B%9516.jpg/960px-%E5%A4%A7%E7%94%B2%E5%AA%BD%E4%B9%9D%E5%A4%A9%E5%85%AB%E5%A4%9C%E9%81%B6%E5%A2%83%E6%B4%BB%E5%8B%9516.jpg",
+     "by": "Patti-97-08-04",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2024",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%94%B2%E5%AA%BD%E4%B9%9D%E5%A4%A9%E5%85%AB%E5%A4%9C%E9%81%B6%E5%A2%83%E6%B4%BB%E5%8B%9516.jpg",
+     "cap": "2024 年遶境"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm，夜間換 35mm f/1.4",
+    "set": "起駕夜 1/125 秒、f/2、ISO 3200；鞭炮煙霧中改點測光",
+    "spot": "起駕與回鑾人最多，中段鄉鎮更容易拍到人情味",
+    "safe": "鞭炮多，戴口罩與護目鏡"
+   },
+   "editions": [],
+   "match": []
+  },
+  {
+   "id": "tung",
+   "name": "油桐花（五月雪）",
+   "cat": "flower",
+   "region": "北",
+   "city": "桃園、新竹、苗栗",
+   "place": "苗栗三義、新竹北埔、新北土城等",
+   "rule": {
+    "t": "md",
+    "s": "04-18",
+    "e": "05-09"
+   },
+   "basis": "依 2026 年桃園與新竹桐花祭日期推估，花況每年不同",
+   "src": "https://travel.yam.com/article/134364",
+   "past": [
+    [
+     "2026-04-18",
+     "2026-05-09"
+    ]
+   ],
+   "match": [
+    "臺灣桐花祭",
+    "客家桐花祭"
+   ],
+   "q": "油桐花 五月雪",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/202505_%E5%82%8D%E6%99%9A%E6%99%82%E5%88%BB%E5%9C%A8%E6%B1%90%E6%AD%A2%E6%B1%90%E7%A2%87%E8%B7%AF%E7%9A%84%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg/960px-202505_%E5%82%8D%E6%99%9A%E6%99%82%E5%88%BB%E5%9C%A8%E6%B1%90%E6%AD%A2%E6%B1%90%E7%A2%87%E8%B7%AF%E7%9A%84%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg",
+     "by": "Junyu-K",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:202505_%E5%82%8D%E6%99%9A%E6%99%82%E5%88%BB%E5%9C%A8%E6%B1%90%E6%AD%A2%E6%B1%90%E7%A2%87%E8%B7%AF%E7%9A%84%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg",
+     "cap": "新北汐止的油桐花"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%E9%B9%BF%E5%AF%AE%E5%9D%91%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg/960px-%E9%B9%BF%E5%AF%AE%E5%9D%91%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg",
+     "by": "Rick888chen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E5%AF%AE%E5%9D%91%E6%B2%B9%E6%A1%90%E8%8A%B1.jpg",
+     "cap": "新竹芎林鹿寮坑"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 拍枝頭，100mm 拍落花，16–35mm 拍花毯",
+    "set": "落花 1/15–1/60 秒拍出軌跡；白花加 +0.7 EV",
+    "spot": "雨後隔天清晨的花毯最完整，深色石階或溪水當背景",
+    "safe": "不要搖樹造雪，步道濕滑"
+   },
+   "editions": []
+  },
+  {
+   "id": "firefly",
+   "name": "螢火蟲季",
+   "cat": "nature",
+   "region": "中",
+   "city": "全台",
+   "place": "新北土城、苗栗、台中東勢、南投日月潭、阿里山等",
+   "rule": {
+    "t": "md",
+    "s": "04-10",
+    "e": "05-20"
+   },
+   "basis": "依 2026 年各地賞螢活動推估；東部從 3 月中開始，阿里山可到 6 月",
+   "src": "https://www.businessweekly.com.tw/style/blog/3018179",
+   "past": [
+    [
+     "2026-04-03",
+     "2026-05-10"
+    ]
+   ],
+   "q": "螢火蟲 攝影",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/202504_%E5%82%8D%E6%99%9A%E5%9C%A8%E6%96%B0%E5%8C%97%E5%B8%82%E9%9B%99%E6%BA%AA%E5%B9%B3%E6%9E%97%E6%BA%AA%E5%B2%B8%E9%82%8A%E8%BE%B2%E5%9C%B0%E7%9A%84%E8%9E%A2%E7%81%AB%E8%9F%B2%E8%8D%89%E5%8F%A2.jpg/960px-202504_%E5%82%8D%E6%99%9A%E5%9C%A8%E6%96%B0%E5%8C%97%E5%B8%82%E9%9B%99%E6%BA%AA%E5%B9%B3%E6%9E%97%E6%BA%AA%E5%B2%B8%E9%82%8A%E8%BE%B2%E5%9C%B0%E7%9A%84%E8%9E%A2%E7%81%AB%E8%9F%B2%E8%8D%89%E5%8F%A2.jpg",
+     "by": "Junyu-K",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:202504_%E5%82%8D%E6%99%9A%E5%9C%A8%E6%96%B0%E5%8C%97%E5%B8%82%E9%9B%99%E6%BA%AA%E5%B9%B3%E6%9E%97%E6%BA%AA%E5%B2%B8%E9%82%8A%E8%BE%B2%E5%9C%B0%E7%9A%84%E8%9E%A2%E7%81%AB%E8%9F%B2%E8%8D%89%E5%8F%A2.jpg",
+     "cap": "新北雙溪的螢火蟲棲地"
+    }
+   ],
+   "notes": {
+    "lens": "24–50mm f/1.4–2.8",
+    "set": "腳架、ISO 1600–3200、f/2、10–30 秒，多張疊圖；天全黑前先拍一張環境",
+    "spot": "無風、悶熱、無月光的晚上，日落後 30 分鐘到 20:30 最旺",
+    "safe": "關閉對焦輔助燈與螢幕，不開手電筒，不進草叢"
+   },
+   "editions": [],
+   "match": []
+  },
+  {
+   "id": "penghu-fire",
+   "name": "澎湖國際海上花火節",
+   "cat": "firework",
+   "region": "離島",
+   "city": "澎湖縣",
+   "place": "馬公觀音亭園區",
+   "time": "2026 年為 21:00 施放",
+   "rule": {
+    "t": "md",
+    "s": "05-04",
+    "e": "08-25"
+   },
+   "basis": "依 2026 年活動期間推估，只在固定星期施放",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081967",
+   "past": [
+    [
+     "2026-05-04",
+     "2026-08-25"
+    ]
+   ],
+   "match": [
+    "澎湖國際海上花火節"
+   ],
+   "q": "澎湖花火節",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/TW_%E5%8F%B0%E7%81%A3_Taiwan_%E6%BE%8E%E6%B9%96_%E5%9C%8B%E9%9A%9B_%E8%8A%B1%E7%81%AB%E7%AF%80_Penghu_International_Fireworks_Event_June_2018_YF_night_01.jpg/960px-TW_%E5%8F%B0%E7%81%A3_Taiwan_%E6%BE%8E%E6%B9%96_%E5%9C%8B%E9%9A%9B_%E8%8A%B1%E7%81%AB%E7%AF%80_Penghu_International_Fireworks_Event_June_2018_YF_night_01.jpg",
+     "by": "Hfhrtchtoggrh",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2018",
+     "page": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E6%BE%8E%E6%B9%96_%E5%9C%8B%E9%9A%9B_%E8%8A%B1%E7%81%AB%E7%AF%80_Penghu_International_Fireworks_Event_June_2018_YF_night_01.jpg",
+     "cap": "2018 年觀音亭煙火"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 收西瀛虹橋與倒影",
+    "set": "B 快門、ISO 100、f/11、3–6 秒",
+    "spot": "虹橋正面最熱門，日落前就要卡位",
+    "safe": "海風大，腳架壓低；先訂機票與住宿"
+   },
+   "editions": []
+  },
+  {
+   "id": "cassia",
+   "name": "阿勃勒（黃金雨）",
+   "cat": "flower",
+   "region": "南",
+   "city": "全台",
+   "place": "台南、嘉義、台中等街道與河岸",
+   "rule": {
+    "t": "md",
+    "s": "05-10",
+    "e": "06-30"
+   },
+   "basis": "每年 5–6 月盛開",
+   "src": "https://news.tvbs.com.tw/life/2404102",
+   "q": "阿勃勒 黃金雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cassia_Fistula.jpg/960px-Cassia_Fistula.jpg",
+     "by": "Marykev",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2019",
+     "page": "https://commons.wikimedia.org/wiki/File:Cassia_Fistula.jpg",
+     "cap": "台中太平的阿勃勒"
+    }
+   ],
+   "notes": {
+    "lens": "85–200mm 壓縮花串",
+    "set": "逆光 +0.7 EV、f/2.8–4",
+    "spot": "風吹花瓣落下時連拍，黃花配藍天或雨後地面",
+    "safe": "多在路邊，注意車流"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "hydrangea",
+   "name": "繡球花季",
+   "cat": "flower",
+   "region": "北",
+   "city": "台北市",
+   "place": "陽明山竹子湖；南投杉林溪也有",
+   "rule": {
+    "t": "md",
+    "s": "05-22",
+    "e": "06-21"
+   },
+   "basis": "依 2026 年竹子湖繡球花季日期推估",
+   "past": [
+    [
+     "2026-05-22",
+     "2026-06-21"
+    ]
+   ],
+   "src": "https://www.travel.taipei/zh-tw/news/details/67354",
+   "match": [
+    "繡球花季"
+   ],
+   "q": "繡球花 竹子湖",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%E6%9D%89%E6%9E%97%E6%BA%AAKsIrene9527-2.jpg/960px-%E6%9D%89%E6%9E%97%E6%BA%AAKsIrene9527-2.jpg",
+     "by": "Ks.irene9527",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%89%E6%9E%97%E6%BA%AAKsIrene9527-2.jpg",
+     "cap": "南投杉林溪的繡球花與鳳蝶"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hydrangea_macrophylla_in_Taiwan.jpg/960px-Hydrangea_macrophylla_in_Taiwan.jpg",
+     "by": "Rick888chen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_Taiwan.jpg",
+     "cap": "繡球花近拍"
+    }
+   ],
+   "notes": {
+    "lens": "35mm 拍人像，100mm 拍水珠",
+    "set": "陰天最柔，f/2.8–4、1/250 秒",
+    "spot": "細雨或清晨顏色最飽和，花園多需門票",
+    "safe": "梅雨季路滑，器材帶雨套"
+   },
+   "editions": []
+  },
+  {
+   "id": "lotus",
+   "name": "荷花、蓮花季",
+   "cat": "flower",
+   "region": "南",
+   "city": "全台",
+   "place": "台南白河、桃園觀音、台北植物園等",
+   "rule": {
+    "t": "md",
+    "s": "06-01",
+    "e": "08-31"
+   },
+   "basis": "每年 6–9 月，6–8 月最盛",
+   "src": "https://news.tvbs.com.tw/life/2404102",
+   "q": "白河 蓮花",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%E4%B8%AD%E8%88%88%E6%96%B0%E6%9D%91%E8%8D%B7%E8%8A%B1%E5%AD%A3.JPG/960px-%E4%B8%AD%E8%88%88%E6%96%B0%E6%9D%91%E8%8D%B7%E8%8A%B1%E5%AD%A3.JPG",
+     "by": "余文麟",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2007",
+     "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E8%88%88%E6%96%B0%E6%9D%91%E8%8D%B7%E8%8A%B1%E5%AD%A3.JPG",
+     "cap": "南投中興新村荷花"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Nelumbo_Nucifera_%28155964499%29.jpeg/960px-Nelumbo_Nucifera_%28155964499%29.jpeg",
+     "by": "Jimmy Kao",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2016",
+     "page": "https://commons.wikimedia.org/wiki/File:Nelumbo_Nucifera_%28155964499%29.jpeg",
+     "cap": "荷花近拍"
+    }
+   ],
+   "notes": {
+    "lens": "200–400mm 取單朵，或 70–200mm",
+    "set": "f/4–5.6、1/500 秒，對花蕊點測光",
+    "spot": "清晨 5–8 點花開最好，中午後會閉合",
+    "safe": "不踩田埂，夏季注意防曬與補水"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "dragonboat",
+   "name": "端午龍舟賽",
+   "cat": "folk",
+   "region": "中",
+   "city": "彰化縣",
+   "place": "鹿港、台北大佳、宜蘭二龍村等",
+   "rule": {
+    "t": "dwu",
+    "a": -2,
+    "b": 0
+   },
+   "basis": "依端午節與前兩天推估，各地賽程不同",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081968",
+   "q": "鹿港 龍舟",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Liong-Tsun_the_Dragon_Boat_of_Taiwan.jpg/960px-Liong-Tsun_the_Dragon_Boat_of_Taiwan.jpg",
+     "by": "Oliver515",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Liong-Tsun_the_Dragon_Boat_of_Taiwan.jpg",
+     "cap": "台灣龍舟"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Spectators_watch_the_start_of_the_race_during_the_2015_Lukang_Dragon_Boat_Festival.jpg/960px-Spectators_watch_the_start_of_the_race_during_the_2015_Lukang_Dragon_Boat_Festival.jpg",
+     "by": "Tony Tseng",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2015",
+     "page": "https://commons.wikimedia.org/wiki/File:Spectators_watch_the_start_of_the_race_during_the_2015_Lukang_Dragon_Boat_Festival.jpg",
+     "cap": "2015 年鹿港龍舟賽起跑"
+    }
+   ],
+   "notes": {
+    "lens": "100–400mm",
+    "set": "1/1000 秒以上、連拍、追蹤對焦",
+    "spot": "終點線側面拍奪標手，起點拍划槳水花",
+    "safe": "水邊器材綁好，正午太陽大"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "balloon",
+   "name": "臺灣國際熱氣球嘉年華",
+   "cat": "light",
+   "region": "東",
+   "city": "台東縣",
+   "place": "鹿野高台",
+   "time": "2026 年每週二公休",
+   "rule": {
+    "t": "md",
+    "s": "07-03",
+    "e": "08-20"
+   },
+   "basis": "依 2026 年 7/4–8/20 推估；觀光署目前列「2027 年時間未定」",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=081972",
+   "past": [
+    [
+     "2026-07-04",
+     "2026-08-20"
+    ]
+   ],
+   "match": [
+    "臺灣國際熱氣球嘉年華"
+   ],
+   "q": "鹿野高台 熱氣球",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2014-08-10_Taiwan_International_Balloon_Festival_01.jpg/960px-2014-08-10_Taiwan_International_Balloon_Festival_01.jpg",
+     "by": "台湾でSamuel in Taiwan",
+     "lic": "CC BY-SA 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "y": "2014",
+     "page": "https://commons.wikimedia.org/wiki/File:2014-08-10_Taiwan_International_Balloon_Festival_01.jpg",
+     "cap": "鹿野高台的熱氣球"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Hot_air_balloons_in_Luyeh.jpg/960px-Hot_air_balloons_in_Luyeh.jpg",
+     "by": "S099001",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2017",
+     "page": "https://commons.wikimedia.org/wiki/File:Hot_air_balloons_in_Luyeh.jpg",
+     "cap": "鹿野高台"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hot_air_balloons_at_Luye%2C_Taitung_20130813_02.jpg/960px-Hot_air_balloons_at_Luye%2C_Taitung_20130813_02.jpg",
+     "by": "Shang Ming Wang",
+     "lic": "CC BY-SA 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "y": "2013",
+     "page": "https://commons.wikimedia.org/wiki/File:Hot_air_balloons_at_Luye%2C_Taitung_20130813_02.jpg",
+     "cap": "2013 年鹿野高台"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 貼近球體，70–200mm 拍升空",
+    "set": "清晨 1/250 秒；光雕場 f/2.8、1/60 秒",
+    "spot": "清晨與傍晚兩場，風大會取消；光雕音樂會要提早卡位",
+    "safe": "凌晨出發，山路開慢"
+   },
+   "editions": []
+  },
+  {
+   "id": "dadaocheng",
+   "name": "大稻埕夏日節煙火",
+   "cat": "firework",
+   "region": "北",
+   "city": "台北市",
+   "place": "大稻埕碼頭、延平河濱公園",
+   "time": "2026 年為 20:00 施放",
+   "rule": {
+    "t": "md",
+    "s": "07-25",
+    "e": "08-15"
+   },
+   "basis": "依 2026 年活動期間推估，只有其中幾晚有煙火",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082102",
+   "past": [
+    [
+     "2026-07-25",
+     "2026-08-15"
+    ]
+   ],
+   "match": [
+    "大稻埕夏日節"
+   ],
+   "q": "大稻埕煙火",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Dadaocheng_Fireworks_in_Taipei_2023.jpg/960px-Dadaocheng_Fireworks_in_Taipei_2023.jpg",
+     "by": "臺北市政府",
+     "lic": "Attribution",
+     "licUrl": "",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:Dadaocheng_Fireworks_in_Taipei_2023.jpg",
+     "cap": "2023 年大稻埕煙火"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/%E5%8C%97%E9%96%80%E8%88%87%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%83%85%E4%BA%BA%E7%AF%80%E7%85%99%E7%81%AB_20190803.jpg/960px-%E5%8C%97%E9%96%80%E8%88%87%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%83%85%E4%BA%BA%E7%AF%80%E7%85%99%E7%81%AB_20190803.jpg",
+     "by": "David097298",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2019",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E9%96%80%E8%88%87%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%83%85%E4%BA%BA%E7%AF%80%E7%85%99%E7%81%AB_20190803.jpg",
+     "cap": "北門廣場遠眺煙火"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2013-08-10_%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%85%99%E7%81%AB_2013_Taipei_Firework_-_9478026583.jpg/960px-2013-08-10_%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%85%99%E7%81%AB_2013_Taipei_Firework_-_9478026583.jpg",
+     "by": "othree",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2013",
+     "page": "https://commons.wikimedia.org/wiki/File:2013-08-10_%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%85%99%E7%81%AB_2013_Taipei_Firework_-_9478026583.jpg",
+     "cap": "2013 年"
+    }
+   ],
+   "notes": {
+    "lens": "碼頭 16–24mm，三重岸 24–70mm",
+    "set": "B 快門、ISO 100、f/11、2–5 秒",
+    "spot": "三重忠孝碼頭可連同台北天際線與倒影",
+    "safe": "水門會管制進出，搭捷運後步行"
+   },
+   "editions": []
+  },
+  {
+   "id": "milkyway",
+   "name": "夏季銀河",
+   "cat": "nature",
+   "region": "中",
+   "city": "南投縣",
+   "place": "合歡山暗空公園、日月潭等",
+   "rule": {
+    "t": "md",
+    "s": "05-01",
+    "e": "08-31"
+   },
+   "basis": "南投星空季在夏季舉辦；選農曆初一前後、無月光的晚上",
+   "src": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019&lid=082086",
+   "q": "合歡山 銀河",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Milky_Way_Starry_sky_at_Nan%27ao.jpg/960px-Milky_Way_Starry_sky_at_Nan%27ao.jpg",
+     "by": "Junyu-K",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2022",
+     "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_Starry_sky_at_Nan%27ao.jpg",
+     "cap": "宜蘭南澳的銀河，同題材參考"
+    }
+   ],
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮",
+    "set": "ISO 3200–6400、f/2.8、15–20 秒；赤道儀可拉長",
+    "spot": "前半夜銀河從東南方升起，先用星圖 App 看方位",
+    "safe": "高山夜間低溫，注意高山症與行車安全"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "keelung-ghost",
+   "name": "雞籠中元祭",
+   "cat": "folk",
+   "region": "北",
+   "city": "基隆市",
+   "place": "基隆市區、八斗子望海巷",
+   "rule": {
+    "t": "zy",
+    "a": -1,
+    "b": 0
+   },
+   "basis": "依農曆七月十四放水燈與十五普度推估",
+   "src": "https://www.taiwan.net.tw/att/0001019/FestivalPDF2026-2027.pdf",
+   "q": "基隆中元祭 放水燈",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Keelung_Mid-Summer_Festival_2007_001.jpg/960px-Keelung_Mid-Summer_Festival_2007_001.jpg",
+     "by": "大摩 Bigmorr",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "y": "2007",
+     "page": "https://commons.wikimedia.org/wiki/File:Keelung_Mid-Summer_Festival_2007_001.jpg",
+     "cap": "2007 年雞籠中元祭"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm 拍遊行，70–200mm 拍海上水燈頭",
+    "set": "燃燒的水燈 1/60 秒、f/2.8、ISO 3200，-0.7 EV 保留火焰",
+    "spot": "傍晚遊行、深夜到望海巷放水燈，兩地有段距離，先排好交通",
+    "safe": "海邊夜間人多，留意漲潮與退路"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "daylily",
+   "name": "金針花季",
+   "cat": "flower",
+   "region": "東",
+   "city": "花蓮縣、台東縣",
+   "place": "富里六十石山、玉里赤柯山、太麻里金針山",
+   "rule": {
+    "t": "md",
+    "s": "08-01",
+    "e": "09-20"
+   },
+   "basis": "每年 8–9 月，9 月底前凋謝",
+   "src": "https://news.tvbs.com.tw/life/2404102",
+   "q": "六十石山 金針花",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Hemerocallis_fulva_flower_at_%E5%85%AD%E5%8D%81%E7%9F%B3%E5%B1%B1_%282%29.jpg/960px-Hemerocallis_fulva_flower_at_%E5%85%AD%E5%8D%81%E7%9F%B3%E5%B1%B1_%282%29.jpg",
+     "by": "Jason Zhang",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2017",
+     "page": "https://commons.wikimedia.org/wiki/File:Hemerocallis_fulva_flower_at_%E5%85%AD%E5%8D%81%E7%9F%B3%E5%B1%B1_%282%29.jpg",
+     "cap": "六十石山的金針花"
+    }
+   ],
+   "notes": {
+    "lens": "16–35mm 拍花海，70–200mm 拍山屋",
+    "set": "f/11 取大景深，偏光鏡讓天空更藍",
+    "spot": "清晨 5–9 點光線好、雲海機率高",
+    "safe": "山路窄，假日有接駁管制"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "silvergrass",
+   "name": "芒花季",
+   "cat": "flower",
+   "region": "北",
+   "city": "新北市、台北市",
+   "place": "草嶺古道、陽明山擎天崗與小油坑",
+   "rule": {
+    "t": "md",
+    "s": "10-10",
+    "e": "11-25"
+   },
+   "basis": "每年 10–11 月",
+   "src": "https://travel.yam.com/article/136847",
+   "match": [
+    "草嶺古道芒花季"
+   ],
+   "q": "草嶺古道 芒花",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Yangming_Mountain_Jason_Lo_%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%92%E8%8A%B1%E5%AD%A3.jpg/960px-Yangming_Mountain_Jason_Lo_%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%92%E8%8A%B1%E5%AD%A3.jpg",
+     "by": "羅源森",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:Yangming_Mountain_Jason_Lo_%E9%99%BD%E6%98%8E%E5%B1%B1%E8%8A%92%E8%8A%B1%E5%AD%A3.jpg",
+     "cap": "陽明山小油坑的芒花"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2016_Caoling_Historic_Trail_Toucheng_Segment_xi.jpg/960px-2016_Caoling_Historic_Trail_Toucheng_Segment_xi.jpg",
+     "by": "Taiwankengo",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2016",
+     "page": "https://commons.wikimedia.org/wiki/File:2016_Caoling_Historic_Trail_Toucheng_Segment_xi.jpg",
+     "cap": "草嶺古道"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm 壓縮花浪",
+    "set": "逆光、+0.7 EV；1/15 秒拍風吹的流動感",
+    "spot": "日落前一小時逆光最亮",
+    "safe": "稜線風大，注意末班車與天黑時間"
+   },
+   "editions": [],
+   "past": []
+  },
+  {
+   "id": "maple",
+   "name": "楓紅",
+   "cat": "flower",
+   "region": "中",
+   "city": "南投縣、台中市",
+   "place": "奧萬大、福壽山農場、武陵農場等",
+   "rule": {
+    "t": "md",
+    "s": "11-10",
+    "e": "12-15"
+   },
+   "basis": "楓葉季約 10–12 月，高海拔先紅",
+   "src": "https://news.tvbs.com.tw/life/2404102",
+   "q": "奧萬大 楓葉",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2020_Maple_Foliage_at_Wuling_Farm_Taiwan.jpg/960px-2020_Maple_Foliage_at_Wuling_Farm_Taiwan.jpg",
+     "by": "Taiwankengo",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2020",
+     "page": "https://commons.wikimedia.org/wiki/File:2020_Maple_Foliage_at_Wuling_Farm_Taiwan.jpg",
+     "cap": "武陵農場的楓葉"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%E5%A5%A7%E8%90%AC%E5%A4%A7%E5%A4%A9%E6%A2%AF.jpg/960px-%E5%A5%A7%E8%90%AC%E5%A4%A7%E5%A4%A9%E6%A2%AF.jpg",
+     "by": "Fcuk1203",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2011",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%A5%A7%E8%90%AC%E5%A4%A7%E5%A4%A9%E6%A2%AF.jpg",
+     "cap": "奧萬大"
+    }
+   ],
+   "notes": {
+    "lens": "70–200mm、100mm",
+    "set": "逆光拍透光葉片，偏光鏡去反光",
+    "spot": "早上 8–10 點側逆光，落葉鋪地時低角度拍",
+    "safe": "部分園區假日限車，先查預約"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "cloudsea",
+   "name": "隙頂二延平雲海與琉璃光",
+   "cat": "nature",
+   "region": "南",
+   "city": "嘉義縣",
+   "place": "番路鄉隙頂、石棹",
+   "rule": {
+    "t": "md",
+    "s": "10-01",
+    "e": "03-31"
+   },
+   "basis": "雲海最常在 10 月到隔年 3 月出現；琉璃光夏季雨後也有機會",
+   "src": "https://udn.com/news/story/7266/9587085",
+   "q": "二延平步道 琉璃光",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/View_from_Eryanping_Trail_10_20251210.jpg/960px-View_from_Eryanping_Trail_10_20251210.jpg",
+     "by": "阿道",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2025",
+     "page": "https://commons.wikimedia.org/wiki/File:View_from_Eryanping_Trail_10_20251210.jpg",
+     "cap": "二延平步道的視野，2025 年 12 月"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Taroko_National_Park%2BShanna_Lee%2B01.jpg/960px-Taroko_National_Park%2BShanna_Lee%2B01.jpg",
+     "by": "ZL",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "y": "2019",
+     "page": "https://commons.wikimedia.org/wiki/File:Taroko_National_Park%2BShanna_Lee%2B01.jpg",
+     "cap": "合歡山的雲海，同題材參考"
+    }
+   ],
+   "notes": {
+    "lens": "24–70mm、70–200mm",
+    "set": "日落 f/8–11；琉璃光用腳架 30–120 秒、ISO 200",
+    "spot": "先看即時影像與低雲預報，雲頂低於觀景台才拍得到",
+    "safe": "公路旁停車注意來車，起霧開慢"
+   },
+   "editions": [],
+   "past": [],
+   "match": []
+  }
+ ]
+}

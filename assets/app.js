@@ -1,0 +1,328 @@
+'use strict';
+/* 台灣拍照活動追蹤：資料來自 data/events.json（人工整理）、
+   data/auto.json（每月 1、15 號自動抓取）、data/clubs.json（學會活動核對） */
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safe = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+const CATS = { folk: '民俗', light: '燈光夜景', flower: '花季', nature: '自然生態', firework: '煙火' };
+const REGIONS = ['北', '中', '南', '東', '離島'];
+const KINDS = { outing: '外拍', contest: '比賽徵件', talk: '講座展覽' };
+const WK = '日一二三四五六';
+
+/* ---------- 日期（一律用 YYYY-MM-DD 字串，以台灣時間為準） ---------- */
+const iso = t => new Date(t).toISOString().slice(0, 10);
+const ms = d => Date.parse(d + 'T00:00:00Z');
+const add = (d, n) => iso(ms(d) + n * 864e5);
+const diff = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
+const wd = d => new Date(ms(d)).getUTCDay();
+const [Y, M, D] = [d => +d.slice(0, 4), d => +d.slice(5, 7), d => +d.slice(8)];
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const wkCls = d => wd(d) === 0 ? 'sun' : wd(d) === 6 ? 'sat' : '';
+const mdw = d => `${M(d)}/${D(d)}（${WK[wd(d)]}）`;
+const yr = d => Y(d) === Y(TODAY) ? '' : Y(d) + ' ';
+
+let lunarFmt = null;
+try { lunarFmt = new Intl.DateTimeFormat('zh-TW-u-ca-chinese', { timeZone: 'UTC', month: 'numeric', day: 'numeric' }); } catch { /* 不支援農曆就不顯示 */ }
+const LM = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+const LD = n => n === 10 ? '初十' : n === 20 ? '二十' : n === 30 ? '三十' : '初十廿'[Math.floor(n / 10)] + ' 一二三四五六七八九'[n % 10];
+function lunar(d) {
+  if (!lunarFmt) return null;
+  const p = lunarFmt.formatToParts(new Date(ms(d)));
+  const raw = p.find(x => x.type === 'month')?.value || '';
+  const day = parseInt(p.find(x => x.type === 'day')?.value, 10);
+  let m = parseInt(raw.replace(/\D/g, ''), 10);
+  if (!m) m = LM.indexOf(raw.replace(/[閏月]/g, '').replace('臘', '十二').replace('冬', '十一'));
+  if (!day || m < 1) return null;
+  return { m, day, text: (/閏|bis/.test(raw) ? '閏' : '') + LM[m] + '月' + LD(day) };
+}
+
+/* 農曆節日的國曆日期，用來推估隔年檔期 */
+const FEST = {
+  lny: { 2026: '2026-02-17', 2027: '2027-02-06', 2028: '2028-01-26', 2029: '2029-02-13', 2030: '2030-02-03', 2031: '2031-01-23', 2032: '2032-02-11' },
+  dwu: { 2026: '2026-06-19', 2027: '2027-06-09', 2028: '2028-05-28', 2029: '2029-06-16', 2030: '2030-06-05', 2031: '2031-06-24', 2032: '2032-06-12' },
+  zy: { 2026: '2026-08-27', 2027: '2027-08-16', 2028: '2028-09-03', 2029: '2029-08-24', 2030: '2030-08-13', 2031: '2031-09-01', 2032: '2032-08-20' }
+};
+
+/* ---------- 資料 ---------- */
+let EV = [], CLUB = [], DIR = [], AUTO = {}, MAPV = {};
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('tpe-fav') || '[]'); } catch { return []; } },
+  set(v) { try { localStorage.setItem('tpe-fav', JSON.stringify(v)); return true; } catch { return false; } }
+};
+let favs = new Set(store.get());
+
+function ruleDates(r, y) {
+  if (r.t === 'md') return { s: `${y}-${r.s}`, e: `${r.e < r.s ? y + 1 : y}-${r.e}` };
+  const base = FEST[r.t]?.[y];
+  return base ? { s: add(base, r.a), e: add(base, r.b) } : null;
+}
+
+/* 決定現在該顯示哪一檔：先用官方日期，過了就推估下一檔 */
+function resolve(ev) {
+  const eds = [...(AUTO.matched?.[ev.id] || []), ...ev.editions];
+  const live = eds.filter(x => x.e >= TODAY).sort((a, b) => a.s < b.s ? -1 : 1);
+  if (live.length) return { ...live[0], est: false };
+  if (ev.tbd && ev.tbd.e >= TODAY) return { s: ev.tbd.s, e: ev.tbd.e, est: true, tbd: ev.tbd.text };
+  const last = eds.map(x => x.e).sort().pop() || '';
+  if (ev.rule) for (let y = Y(TODAY) - 1; y <= Y(TODAY) + 2; y++) {
+    const r = ruleDates(ev.rule, y);
+    if (r && r.e >= TODAY && r.s > last) return { ...r, est: true, rolled: !!last };
+  }
+  return null;
+}
+function build(raw) {
+  return raw.map(ev => {
+    const w = resolve(ev);
+    if (!w) return null;
+    const o = { ...ev, w };
+    if (w.rolled && ev.next) Object.assign(o, ev.next);
+    /* 只在特定幾天舉行的活動，倒數到下一天 */
+    const day = w.days?.find(d => d >= TODAY);
+    o.start = day || w.s;
+    o.on = day ? day === TODAY : w.s <= TODAY && w.e >= TODAY;
+    if (w.tbd) o.on = false;
+    o.left = diff(TODAY, w.e);
+    o.till = diff(TODAY, o.start);
+    return o;
+  }).filter(Boolean).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.w.e < b.w.e ? -1 : 1);
+}
+const key = s => s.replace(/[\s「」『』【】\-－—~～・·．.()（）]/g, '').replace(/臺/g, '台');
+function buildClubs(seed, auto) {
+  const alive = c => (c.deadline || c.e || c.until || '9999') >= TODAY;
+  const s = seed.filter(alive), urls = new Set(seed.map(c => c.url));
+  const names = s.map(c => key(c.title).slice(0, 12));
+  const a = auto.filter(c => alive(c) && !urls.has(c.url) && !names.some(n => key(c.title).includes(n)));
+  return [...s, ...a].sort((x, y) => {
+    const f = c => c.deadline || (c.s && c.s > TODAY ? c.s : c.e) || '9999';
+    return f(x) < f(y) ? -1 : 1;
+  });
+}
+
+/* ---------- 共用片段 ---------- */
+const small = p => p.src.replace('/960px-', '/500px-').replace('width=960', 'width=500');
+const pic = (p, big) => `<img src="${safe(big ? p.src : small(p))}" data-alt="${safe(p.src)}" alt="${esc(p.cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade">`;
+function dateBox(ev) {
+  if (ev.w.tbd) return '<div class="date est"><span>日期</span><b>?</b><span>待公告</span></div>';
+  if (ev.on && ev.w.e === TODAY) return '<div class="date on"><span>只剩</span><b>今</b><span>天</span></div>';
+  if (ev.on) return `<div class="date on${ev.w.est ? ' est' : ''}"><span>還剩</span><b>${ev.left}</b><span>天</span></div>`;
+  return dayBox(ev.start, ev.w.est);
+}
+const dayBox = (d, est, top) => `<div class="date${est ? ' est' : ''}"><span>${top || (est ? '約 ' : '') + M(d) + ' 月'}</span><b class="${wkCls(d)}">${D(d)}</b><span class="${wkCls(d)}">週${WK[wd(d)]}</span></div>`;
+function range(w) {
+  if (w.tbd) return w.tbd;
+  if (w.days) return w.days.filter(d => d >= TODAY).map(d => yr(d) + mdw(d)).join('、');
+  if (w.s === w.e) return yr(w.s) + mdw(w.s);
+  return `${yr(w.s)}${M(w.s)}/${D(w.s)} 到 ${Y(w.e) !== Y(w.s) && !yr(w.s) ? Y(w.e) + ' ' : ''}${M(w.e)}/${D(w.e)}`;
+}
+/* 列表裡月份標題已經有年份，日期就不重複 */
+const brief = w => w.tbd || (w.days ? w.days.filter(d => d >= TODAY).map(d => `${M(d)}/${D(d)}`).join('、') : w.s === w.e ? `${M(w.s)}/${D(w.s)}` : `${M(w.s)}/${D(w.s)} 到 ${M(w.e)}/${D(w.e)}`);
+const count = ev => ev.w.tbd ? '日期待公告' : ev.on ? (ev.left ? `還有 ${ev.left} 天` : '今天最後一天') : ev.till === 1 ? '明天開始' : `${ev.till} 天後`;
+const row = (ev, thumb = true) => `<a class="row" href="#e-${ev.id}">${dateBox(ev)}<div><h3>${esc(ev.name)}</h3><p class="st">${ev.w.est && !ev.w.tbd ? '<em>推估</em>' : ''}${brief(ev.w)}</p><p>${esc(ev.city)}，${CATS[ev.cat]}${ev.on || ev.w.tbd ? '' : `，<span class="nb">${count(ev)}</span>`}</p></div>${thumb && ev.photos[0] ? pic(ev.photos[0]).replace('<img', '<img class="th"') : ''}</a>`;
+const list = a => `<ul class="rows">${a.map(e => `<li>${row(e)}</li>`).join('')}</ul>`;
+
+/* ---------- 活動 ---------- */
+const flt = { cat: '', region: '' };
+const pass = e => (!flt.cat || e.cat === flt.cat) && (!flt.region || e.region === flt.region || e.city === '全台' || e.region === '全');
+
+function gantt(a, from, days, marks) {
+  const to = add(from, days), pos = d => Math.max(0, Math.min(100, diff(from, d) / days * 100));
+  return `<div class="gantt"><div class="gh" aria-hidden="true">${marks.map(m => `<span style="left:${pos(m)}%">${M(m)}月</span>`).join('')}</div>${a.map(e => {
+    const L = pos(e.w.s), R = pos(add(e.w.e, 1));
+    const bars = e.w.days ? e.w.days.filter(d => d >= from && d < to).map(d => `<i style="left:${pos(d)}%;width:1.2%"></i>`).join('') : `<i class="${e.w.est ? 'est' : ''}" style="left:${L}%;width:${Math.max(.8, R - L)}%"></i>`;
+    return `<a class="g" href="#e-${e.id}"><span class="n"><span>${esc(e.name)}</span><span>${e.w.tbd ? '待公告' : e.w.days ? e.w.days.map(d => M(d) + '/' + D(d)).join('、') : `${M(e.w.s)}/${D(e.w.s)}–${M(e.w.e)}/${D(e.w.e)}`}</span></span><span class="trk" style="display:block">${bars}</span></a>`;
+  }).join('')}</div><p class="key"><span><i></i>已公告</span><span><i class="est"></i>推估，等主辦單位公布</span></p>`;
+}
+function firsts(from, n) {
+  const out = []; let y = Y(from), m = M(from);
+  for (let i = 0; i < n; i++) { m++; if (m > 12) { m = 1; y++; } out.push(`${y}-${String(m).padStart(2, '0')}-01`); }
+  return out;
+}
+function foot() {
+  const bad = (AUTO.sources || []).filter(s => !s.ok);
+  return `<footer class="foot"><p>${AUTO.generated ? `自動更新：${esc(AUTO.generated)}，每月 1 號和 15 號執行。` : '活動資料整理於 2026/12/16，之後每月 1 號和 15 號自動更新。'}${bad.length && AUTO.generated ? `這次沒抓到：${bad.map(s => esc(s.name)).join('、')}，沿用上次資料。` : ''}</p>
+  <p>日期可能臨時異動，出發前請再看一次主辦單位公告。拍攝筆記是一般建議，現場以安全與規定為準。</p>
+  <p>活動日期參考<a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001019" target="_blank" rel="noopener">交通部觀光署活動年曆</a>與<a href="https://data.gov.tw/dataset/7778" target="_blank" rel="noopener">觀光資訊資料庫</a>（政府資料開放授權條款第 1 版）。照片來自維基共享資源，作者與授權標在每張照片下方。</p></footer>`;
+}
+function home() {
+  const on = EV.filter(e => e.on).sort((a, b) => a.left - b.left), soon = EV.filter(e => !e.on && !e.w.tbd && e.till <= 30);
+  const l = lunar(TODAY), dl = CLUB.find(c => c.deadline);
+  const f = EV.filter(pass), fon = f.filter(e => e.on).sort((a, b) => a.left - b.left);
+  const next = f.filter(e => !e.on && !e.w.tbd), tbd = f.filter(e => e.w.tbd);
+  const lead = fon.find(e => e.photos[0] && !e.w.est && e.left <= 45), rest = fon.filter(e => e !== lead);
+  const strip = [...fon.filter(e => e.left <= 45), ...next.filter(e => e.till <= 90)].slice(0, 9);
+  const groups = {};
+  next.forEach(e => (groups[e.start.slice(0, 7)] ||= []).push(e));
+  const ex = (AUTO.extra || []).filter(x => x.e >= TODAY);
+  return `<header class="band"><h1>台灣拍照活動追蹤</h1><div class="today">
+    <div class="page"><p class="ym">${Y(TODAY)} 年 ${M(TODAY)} 月</p><p class="d ${wkCls(TODAY)}">${D(TODAY)}</p><p class="wk ${wkCls(TODAY)}">星期${WK[wd(TODAY)]}${l ? '<br>' + l.text : ''}</p></div>
+    <div><p class="sum">今天 ${on.length} 檔能拍<br>30 天內再開 ${soon.length} 檔</p><p>${dl ? `比賽 ${M(dl.deadline)}/${D(dl.deadline)} 截止：${esc(dl.title)}` : ''}</p></div></div></header>
+  <div class="bar"><div class="chips" role="group" aria-label="篩選活動"><button class="chip" data-cat="" aria-pressed="${!flt.cat}">全部</button>${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="${flt.cat === k}">${v}</button>`).join('')}
+    <select class="chip${flt.region ? ' on' : ''}" id="rg" aria-label="地區"><option value="">全部地區</option>${REGIONS.map(r => `<option value="${r}"${flt.region === r ? ' selected' : ''}>${r}${r.length === 1 ? '部' : ''}</option>`).join('')}</select></div></div>
+  ${!f.length ? '<div class="empty"><h2>這個組合沒有活動</h2><p>換一個題材，或把地區改回全部。</p><button class="btn" data-reset>清除篩選</button></div>' : ''}
+  ${fon.length ? `<section class="sec"><h2>現在能拍</h2><p>最快結束的排前面</p>${lead ? `<a class="lead" href="#e-${lead.id}"><div class="ph">${pic(lead.photos[0], true)}</div></a>${row(lead, false)}` : ''}${list(rest)}</section>` : ''}
+  ${strip.length ? `<section class="sec"><h2>未來 90 天檔期</h2>${gantt(strip, TODAY, 90, firsts(TODAY, 3).filter(d => diff(TODAY, d) < 88))}<a class="more" href="#year">看全年檔期</a></section>` : ''}
+  ${Object.entries(groups).map(([k, a]) => `<section class="sec"><h2 class="mh">${+k.slice(5)} 月<small>${k.slice(0, 4)}</small></h2>${list(a)}</section>`).join('')}
+  ${tbd.length ? `<section class="sec"><h2>日期還沒定</h2>${list(tbd)}</section>` : ''}
+  ${ex.length && !flt.cat && !flt.region ? `<details class="ex"><summary>其他官方活動 ${ex.length} 檔</summary><ul class="rows">${ex.map(x => `<li><${safe(x.url) ? `a href="${safe(x.url)}" target="_blank" rel="noopener"` : 'div'} class="row">${dayBox(x.s > TODAY ? x.s : x.e, false, x.s > TODAY ? '' : '到 ' + M(x.e) + ' 月')}<div><h3>${esc(x.name)}</h3><p class="st">${range(x)}</p><p>${esc([x.city, x.by].filter(Boolean).join('，'))}</p></div></${safe(x.url) ? 'a' : 'div'}></li>`).join('')}</ul></details>` : ''}
+  ${foot()}`;
+}
+
+/* ---------- 月曆與全年檔期 ---------- */
+let cur = TODAY.slice(0, 7), sel = TODAY;
+const hits = d => EV.filter(e => !e.w.tbd && (e.w.days ? e.w.days.includes(d) : e.w.s <= d && e.w.e >= d));
+function cal(year) {
+  const head = `<header class="band title"><h1>${year ? '全年檔期' : '月曆'}</h1></header><div class="seg" role="group" aria-label="切換檢視"><button data-go="cal" aria-pressed="${!year}">月曆</button><button data-go="year" aria-pressed="${!!year}">全年檔期</button></div>`;
+  if (year) {
+    const from = TODAY.slice(0, 8) + '01', a = EV.filter(e => e.w.s < add(from, 365));
+    return `${head}<section class="sec">${gantt(a, from, 365, [from, ...firsts(from, 11)].filter((_, i) => i % 2 === 0))}</section>${foot()}`;
+  }
+  const f = cur + '-01', n = new Date(Date.UTC(Y(f), M(f), 0)).getUTCDate();
+  const cells = Array(wd(f)).fill('<span></span>');
+  for (let i = 0; i < n; i++) {
+    const d = add(f, i), l = lunar(d), h = hits(d).filter(e => e.w.s === d || diff(e.w.s, e.w.e) <= 3 || e.w.days);
+    const dl = CLUB.some(c => c.deadline === d), co = CLUB.some(c => !c.deadline && c.s <= d && c.e >= d);
+    const dots = [h.some(e => !e.w.est) || co ? '<i></i>' : '', h.some(e => e.w.est) ? '<i class="est"></i>' : '', dl ? '<i class="dl"></i>' : ''].join('');
+    cells.push(`<button class="day${d === TODAY ? ' td' : ''}" data-day="${d}" aria-pressed="${d === sel}" aria-label="${M(d)}月${D(d)}日，${hits(d).length} 檔活動"><b class="${wkCls(d)}">${i + 1}</b><small>${l ? (l.day === 1 ? LM[l.m] + '月' : LD(l.day)) : ''}</small><span class="dots">${dots}</span></button>`);
+  }
+  const a = hits(sel).sort((x, y) => diff(x.w.s, x.w.e) - diff(y.w.s, y.w.e)), c = CLUB.filter(x => x.deadline === sel || (!x.deadline && x.s <= sel && x.e >= sel));
+  const nav = (dir, lab, p) => `<button data-mon="${dir}" aria-label="${lab}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${p}"/></svg></button>`;
+  return `${head}<div class="mon">${nav(-1, '上個月', 'M13 3l-7 7 7 7')}<h2>${Y(f)} 年 ${M(f)} 月</h2>${nav(1, '下個月', 'M7 3l7 7-7 7')}</div>
+  <div class="grid">${[...WK].map((w, i) => `<span class="w ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</span>`).join('')}${cells.join('')}</div>
+  <p class="key" style="padding:4px var(--pad) 0"><span><i class="pt"></i>開始或單日活動</span><span><i class="pt est"></i>推估開始</span><span><i class="dl"></i>比賽截止</span></p>
+  <section class="sec" id="dayl"><h2>${mdw(sel)}</h2><p>${a.length ? `${a.length} 檔能拍` : '這天沒有收錄的活動'}</p>${c.map(clubRow).join('')}${list(a)}</section>`;
+}
+
+/* ---------- 學會 ---------- */
+let ck = '';
+function clubRow(c) {
+  const d = c.deadline || (c.s && (c.s > TODAY ? c.s : c.e));
+  const box = d ? dayBox(d, false, c.deadline ? M(d) + ' 月截止' : '') : '<div class="date est"><span>日期</span><b>?</b><span>見公告</span></div>';
+  const line = [c.deadline ? `${c.time ? esc(c.time) : '截止日 ' + mdw(c.deadline)}` : c.s ? range(c) + (c.time ? '，' + esc(c.time) : '') : '', esc(c.place || '')].filter(Boolean).join('<br>');
+  return `<article class="club">${box}<div><h3>${esc(c.title)}</h3><p>${esc(c.org)}，${KINDS[c.kind] || ''}</p>${line ? `<p>${line}</p>` : ''}${c.who || c.fee ? `<p>${esc([c.who, c.fee].filter(Boolean).join('；'))}</p>` : ''}${c.tip ? `<p>${esc(c.tip)}</p>` : ''}<div class="links">${safe(c.url) ? `<a class="more" href="${safe(c.url)}" target="_blank" rel="noopener">看公告</a>` : ''}${safe(c.site) ? `<a class="more" href="${safe(c.site)}" target="_blank" rel="noopener">報名網站</a>` : ''}</div></div></article>`;
+}
+function club() {
+  const a = CLUB.filter(c => !ck || c.kind === ck), st = Object.fromEntries((AUTO.sources || []).map(s => [s.name, s]));
+  return `<header class="band title"><h1>攝影學會活動</h1><p>外拍、比賽與講座，依日期或截止日排序</p></header>
+  <div class="bar"><div class="chips" role="group" aria-label="篩選類型"><button class="chip" data-ck="" aria-pressed="${!ck}">全部</button>${Object.entries(KINDS).map(([k, v]) => `<button class="chip" data-ck="${k}" aria-pressed="${ck === k}">${v}</button>`).join('')}</div></div>
+  <section class="sec" style="padding-top:6px">${a.length ? a.map(clubRow).join('') : '<div class="empty" style="padding-left:0"><h2>目前沒有這類活動</h2><p>可以直接到下方的學會網站看看。</p></div>'}</section>
+  <section class="sec"><h2>學會網站</h2><p>海外攝影團沒有收錄</p><ul class="dir" style="margin-top:8px">${DIR.map(d => {
+    const s = st[d.name];
+    return `<li><a href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.name)}</a><span>${d.auto ? '自動追蹤' : '只放連結'}</span><small>${d.note ? esc(d.note) : s?.at ? (s.ok ? `上次更新 ${esc(s.at)}` : `這次沒抓到，上次成功 ${esc(s.at)}`) : s && !s.ok ? '還沒成功抓取過，請先直接看網站' : '等待第一次自動更新'}</small></li>`;
+  }).join('')}</ul></section>${foot()}`;
+}
+
+/* ---------- 收藏 ---------- */
+function fav() {
+  const a = EV.filter(e => favs.has(e.id));
+  return `<header class="band title"><h1>收藏</h1><p>只存在這支手機的瀏覽器裡</p></header>${a.length ? `<section class="sec" style="padding-top:8px">${list(a)}</section>` : '<div class="empty"><h2>還沒有收藏</h2><p>打開任何一檔活動，按右上角的愛心，就會依日期排在這裡。</p><a class="btn" href="#home">去看活動</a></div>'}`;
+}
+
+/* ---------- 詳情 ---------- */
+const NIGHT = new Set(['firefly', 'blue-tears', 'milkyway', 'lishan-light', 'cloudsea']);
+function newMoons(w) {
+  if (!lunarFmt) return [];
+  const out = [];
+  for (let d = w.s > TODAY ? w.s : TODAY; d <= w.e && out.length < 6; d = add(d, 1)) if (lunar(d)?.day === 1) out.push(d);
+  return out;
+}
+function detail(ev) {
+  const w = ev.w, p = ev.photos, q = encodeURIComponent(ev.q), nm = NIGHT.has(ev.id) ? newMoons(w) : [];
+  const src = w.est ? `<b>日期是推估的。</b>${esc(ev.basis)}${ev.src ? `（<a href="${safe(ev.src)}" target="_blank" rel="noopener">看依據</a>）` : ''}` : `<b>日期已公告。</b>資料來源：<a href="${safe(w.url)}" target="_blank" rel="noopener">${esc(w.by)}</a>`;
+  const when = w.tbd ? '<div class="date est"><span>日期</span><b>?</b><span>待公告</span></div>' : w.days ? w.days.filter(d => d >= TODAY).map(d => dayBox(d)).join('') : w.s === w.e ? dayBox(w.s, w.est) : `${dayBox(w.s, w.est)}<span class="to">到</span>${dayBox(w.e, w.est)}`;
+  const n = ev.notes;
+  return `<div class="top"><button class="ib" data-back aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>返回</button><span><button class="ib" data-share aria-label="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8"/></svg></button><button class="ib" data-fav="${ev.id}" aria-pressed="${favs.has(ev.id)}" aria-label="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4 15 4 9.3A4.2 4.2 0 0112 7.5a4.2 4.2 0 018 1.8C20 15 12 19.5 12 19.5z"/></svg></button></span></div>
+  ${p.length ? `<div class="gal${p.length > 1 ? ' many' : ''}" tabindex="0" role="region" aria-label="參考作品，可左右滑動">${p.map(x => `<figure><div class="im">${pic(x, true)}</div><figcaption>${esc(x.cap)}<small><a href="${safe(x.page)}" target="_blank" rel="noopener">${esc(x.by)}</a>${x.y ? '，' + x.y : ''}，${x.licUrl ? `<a href="${safe(x.licUrl)}" target="_blank" rel="noopener">${esc(x.lic)}</a>` : esc(x.lic)}</small></figcaption></figure>`).join('')}</div>` : ''}
+  <div class="dt"><h1>${esc(ev.name)}</h1><p class="pl">${esc(ev.city)}，${esc(ev.place)}</p>
+    <div class="when">${when}<p class="cnt">${count(ev)}</p></div>
+    <p class="src">${src}${ev.time ? `<br>${esc(ev.time)}` : ''}</p></div>
+  <section class="sec d"><h2>拍攝筆記</h2><dl class="notes"><div><dt>鏡頭</dt><dd>${esc(n.lens)}</dd></div><div><dt>設定</dt><dd>${esc(n.set)}</dd></div><div><dt>機位時間</dt><dd>${esc(n.spot)}</dd></div><div><dt>注意</dt><dd>${esc(n.safe)}</dd></div></dl></section>
+  ${nm.length ? `<section class="sec d"><h2>月光最弱的日子</h2><p>農曆初一前後幾天最適合</p><ul class="moon">${nm.map(d => `<li>${yr(d)}${mdw(d)}</li>`).join('')}</ul></section>` : ''}
+  <section class="sec d"><h2>更多往年作品</h2><p>${p.length ? '到各平台看其他攝影者的拍法' : '還沒找到可直接放上來的授權照片，先到各平台看'}</p><div class="works"><a href="https://www.flickr.com/search/?text=${q}" target="_blank" rel="noopener">Flickr</a><a href="https://www.instagram.com/explore/tags/${encodeURIComponent(ev.q.split(' ')[0])}/" target="_blank" rel="noopener">Instagram</a><a href="https://500px.com/search?q=${q}&type=photos" target="_blank" rel="noopener">500px</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ev.q + ' 攝影')}" target="_blank" rel="noopener">Google 圖片</a></div></section>
+  ${ev.past.length ? `<section class="sec d"><h2>往年日期</h2><dl class="notes">${ev.past.map(([s, e]) => `<div><dt>${Y(s)}</dt><dd>${M(s)}/${D(s)}${e !== s ? ` 到 ${M(e)}/${D(e)}` : ''}</dd></div>`).join('')}</dl></section>` : ''}
+  <div class="act"><a class="btn s" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((ev.city === '全台' ? '' : ev.city.split('、')[0] + ' ') + ev.place.split(/[、；]/)[0])}" target="_blank" rel="noopener">開地圖</a>${w.tbd ? `<a class="btn" href="${safe(ev.src)}" target="_blank" rel="noopener">看官方頁面</a>` : '<button class="btn" data-ics>加入行事曆</button>'}</div>`;
+}
+function toCal(ev) {
+  const w = ev.w, s = (w.days ? ev.start : w.s).replace(/-/g, ''), e = add(w.days ? ev.start : w.e, 1).replace(/-/g, '');
+  const t = (w.est ? '（日期推估）' : '') + ev.name, loc = ev.city + ' ' + ev.place, note = `鏡頭：${ev.notes.lens}\n設定：${ev.notes.set}\n機位時間：${ev.notes.spot}\n注意：${ev.notes.safe}\n${location.href}`;
+  if (/Android/i.test(navigator.userAgent)) {
+    window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${s}/${e}&location=${encodeURIComponent(loc)}&details=${encodeURIComponent(note)}`, '_blank', 'noopener');
+    return;
+  }
+  const x = v => v.replace(/[\;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//taiwan-photo-events//ZH', 'BEGIN:VEVENT', `UID:${ev.id}-${s}@taiwan-photo-events`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`, `SUMMARY:${x(t)}`, `LOCATION:${x(loc)}`, `DESCRIPTION:${x(note)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  a.download = ev.id + '.ics'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+}
+
+/* ---------- 畫面切換 ---------- */
+let tab = '', open = null, back = null, scrolls = {};
+const VIEWS = { home, cal: () => cal(false), year: () => cal(true), club, fav };
+function paint(keep) {
+  const y = keep ? scrollY : scrolls[tab] || 0, cx = $('.chips')?.scrollLeft || 0;
+  $('#view').innerHTML = VIEWS[tab]();
+  if (keep && $('.chips')) $('.chips').scrollLeft = cx;
+  document.querySelectorAll('#tabs a').forEach(a => (a.dataset.t === (tab === 'year' ? 'cal' : tab)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, y);
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), sh = $('#sheet');
+  if (h.startsWith('e-') && MAPV[h.slice(2)]) {
+    if (!tab) { tab = 'home'; paint(); }
+    if (!open) back = document.activeElement;
+    open = MAPV[h.slice(2)];
+    sh.innerHTML = detail(open); sh.hidden = false; sh.scrollTop = 0;
+    document.body.classList.add('open'); document.title = open.name + '｜台灣拍照活動追蹤';
+    sh.focus({ preventScroll: true });
+    return;
+  }
+  const was = open; open = null; sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('open'); document.title = '台灣拍照活動追蹤';
+  const t = VIEWS[h] ? h : 'home';
+  if (t !== tab) { if (tab) scrolls[tab] = was ? scrolls[tab] : scrollY; tab = t; paint(); }
+  else if (was) { if (tab === 'fav') paint(true); back?.focus?.({ preventScroll: true }); }
+}
+let tm;
+function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('on'), 2200); }
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button,[data-reset]'); if (!b) return;
+  const d = b.dataset;
+  if ('cat' in d) { flt.cat = d.cat; paint(true); }
+  else if ('reset' in d) { flt.cat = flt.region = ''; paint(true); }
+  else if ('ck' in d) { ck = d.ck; paint(true); }
+  else if ('go' in d) location.replace('#' + d.go);
+  else if ('mon' in d) { const t = new Date(Date.UTC(+cur.slice(0, 4), +cur.slice(5) - 1 + +d.mon, 1)); cur = iso(t).slice(0, 7); sel = cur === TODAY.slice(0, 7) ? TODAY : cur + '-01'; paint(true); }
+  else if ('day' in d) { sel = d.day; paint(true); $(`[data-day="${sel}"]`)?.focus({ preventScroll: true }); }
+  else if ('back' in d) { if (history.state?.in) history.back(); else location.replace('#' + (tab || 'home')); }
+  else if ('fav' in d) {
+    favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav);
+    const on = favs.has(d.fav); b.setAttribute('aria-pressed', on);
+    toast(store.set([...favs]) ? (on ? '已加入收藏' : '已取消收藏') : '瀏覽器不允許儲存，關閉後收藏會消失');
+  }
+  else if ('ics' in d) toCal(open);
+  else if ('share' in d) {
+    const s = { title: open.name, text: `${open.name} ${range(open.w)}${open.w.est ? '（推估）' : ''}`, url: location.href };
+    try { if (navigator.share) await navigator.share(s); else { await navigator.clipboard.writeText(s.text + ' ' + s.url); toast('已複製連結'); } } catch (err) { if (err.name !== 'AbortError') toast('沒辦法分享，請直接複製網址'); }
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'rg') { flt.region = e.target.value; paint(true); } });
+/* 縮圖失敗時改用原圖網址，再失敗就收起來 */
+document.addEventListener('error', e => {
+  const i = e.target; if (i.tagName !== 'IMG') return;
+  if (i.dataset.alt && i.src !== i.dataset.alt) { i.src = i.dataset.alt; i.dataset.alt = ''; }
+  else if (i.classList.contains('th')) i.remove();
+  else i.closest('.lead')?.remove();
+}, true);
+addEventListener('hashchange', () => { if (location.hash.startsWith('#e-')) { if (!history.state) history.replaceState({ in: 1 }, ''); } route(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) $('[data-back]')?.click(); });
+
+const load = (u, d) => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(err => { if (d === undefined) throw err; return d; });
+Promise.all([load('data/events.json'), load('data/auto.json', {}), load('data/clubs.json', { items: [], directory: [] })]).then(([ev, au, cl]) => {
+  AUTO = au; EV = build(ev.events); MAPV = Object.fromEntries(EV.map(e => [e.id, e]));
+  CLUB = buildClubs(cl.items, au.clubs || []); DIR = cl.directory;
+  route();
+}).catch(() => { $('#view').innerHTML = '<header class="band"><h1>台灣拍照活動追蹤</h1></header><div class="empty"><h2>活動資料沒有載入</h2><p>檢查網路後再試一次。</p><button class="btn" onclick="location.reload()">重新載入</button></div>'; });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台灣拍照活動追蹤</title>
+<meta name="description" content="台灣熱門拍照景點與活動的日期、往年參考作品和拍攝筆記，並收錄各地攝影學會的外拍與比賽。">
+<meta property="og:title" content="台灣拍照活動追蹤">
+<meta property="og:description" content="接下來能拍什麼、哪天去、怎麼拍。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fullframegiant.github.io/taiwan-photo-events/assets/icon-512.png">
+<meta name="theme-color" content="#b8141c">
+<meta name="apple-mobile-web-app-title" content="拍照活動">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main id="view" tabindex="-1">
+  <header class="band"><h1>台灣拍照活動追蹤</h1></header>
+  <p class="loading">正在載入活動資料…</p>
+  <noscript><p class="loading">這個網頁需要開啟 JavaScript 才能顯示活動。</p></noscript>
+</main>
+<section id="sheet" role="dialog" aria-modal="true" aria-label="活動詳情" tabindex="-1" hidden></section>
+<nav id="tabs" aria-label="主要分頁">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>活動</a>
+  <a href="#cal" data-t="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4"/></svg>月曆</a>
+  <a href="#club" data-t="club"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3 19c.5-3.5 3-5 6-5s5.5 1.5 6 5M15.5 5.8a3 3 0 010 5.4M17.5 14.5c2 .6 3.2 2 3.5 4.5"/></svg>學會</a>
+  <a href="#fav" data-t="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4 15 4 9.3A4.2 4.2 0 0112 7.5a4.2 4.2 0 018 1.8C20 15 12 19.5 12 19.5z"/></svg>收藏</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

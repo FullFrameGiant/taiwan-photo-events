@@ -1,0 +1,22 @@
+{
+ "note": "人工核對過的學會活動與比賽，網址相同時會蓋過自動抓到的內容",
+ "items": [
+  {"org": "臺中市攝影學會", "kind": "outing", "title": "十二月主題月賽【養鴨人家】人文攝影拍攝活動", "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3011", "posted": "2026-10-28", "s": "2026-12-20", "e": "2026-12-20", "time": "07:15–07:30 集合，拍到 09:00", "place": "南投縣竹山鎮龍門大橋旁鴨場", "fee": "會員免費，限 40 名", "who": "會員活動", "tip": "學會建議帶 24–70mm，可另備 16–35mm 或 70–200mm"},
+  {"org": "臺中市攝影學會", "kind": "contest", "title": "2026 農田水利之美全國攝影大賽", "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3029", "posted": "2026-12-03", "deadline": "2026-12-21", "time": "中午 12:00 截止", "place": "指定農田水利設施，分空拍組與地面組", "who": "全國皆可參加", "site": "https://theme.ia.gov.tw/camera"},
+  {"org": "台北攝影學會", "kind": "contest", "title": "鄭季超紀念攝影獎", "url": "http://www.photo.org.tw/news-1-1.aspx?nid=1665", "posted": "2026-10-01", "deadline": "2026-12-21", "time": "以作品寄達日為準", "place": "主題自訂，4–10 張系列作品", "fee": "免報名費", "who": "年滿 18 歲，國內外皆可"},
+  {"org": "臺中市攝影學會", "kind": "outing", "title": "116 年大會盃人像攝影比賽【華麗轉身、流光之舞】", "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3023", "posted": "2026-11-19", "s": "2027-01-17", "e": "2027-01-17", "time": "07:45 集合，08:30–11:00 拍攝", "place": "台中市豐樂雕塑公園", "who": "參加資格請看簡章"},
+  {"org": "臺中市攝影學會", "kind": "contest", "title": "「中科拾光－精彩一瞬・四生共榮」攝影比賽", "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3022", "posted": "2026-11-17", "deadline": "2027-02-28", "place": "拍攝範圍為中部科學園區各園區", "who": "不限國籍", "site": "https://contest.bhuntr.com/tw/pl99893z0uy22padag/home/"},
+  {"org": "臺中市攝影學會", "kind": "contest", "title": "2027 第四屆萬佛揚善攝影比賽", "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3018", "posted": "2026-11-04", "deadline": "2027-03-31", "place": "台南楠西萬佛寺、小普陀禪修公園", "who": "分一般組與青少年組"},
+  {"org": "台北攝影學會", "kind": "contest", "title": "2027 第 21 屆台北攝影獎", "url": "http://www.photo.org.tw/news-1-1.aspx?nid=1661", "posted": "2026-09-18", "until": "2027-01-31", "fee": "會員 300 元、非會員 500 元", "who": "公開徵件，截止日請看簡章"}
+ ],
+ "directory": [
+  {"name": "臺中市攝影學會", "url": "https://www.taichungphoto.org.tw/", "auto": true},
+  {"name": "台北攝影學會", "url": "http://www.photo.org.tw/", "auto": true},
+  {"name": "新北市攝影學會", "url": "http://www.tcps.org.tw/", "auto": true},
+  {"name": "桃園攝影學會", "url": "https://www.tps.tw/", "auto": true},
+  {"name": "彰化縣攝影學會", "url": "http://www.changhuaphoto.org.tw/", "auto": true},
+  {"name": "高雄市攝影學會", "url": "https://www.khphoto.org.tw/", "auto": false, "note": "網站最後一則攝影活動是 112 年 2 月"},
+  {"name": "南投縣攝影學會", "url": "http://www.nantouphoto.org.tw/", "auto": false, "note": "查到的最新內容是 2020 年"},
+  {"name": "中國攝影學會", "url": "http://www.chinaphototw.tw/", "auto": false, "note": "查到的最新消息是 2024 年影展比賽"}
+ ]
+}
