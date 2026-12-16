@@ -358,7 +358,9 @@ def squash(s):
 def unexpected(page):
     """抓到的頁面和預期不同時，把標題與大小寫進錯誤訊息，方便判斷原因。"""
     m = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
-    return RuntimeError(f"找不到任何公告（頁面 {len(page)} 字，標題「{squash(m.group(1))[:40] if m else '無'}」）")
+    low = page.lower()
+    return RuntimeError(f"找不到任何公告（頁面 {len(page)} 字，標題「{squash(m.group(1))[:40] if m else '無'}」，"
+                        f"表格列 {low.count('<tr')}，連結 {low.count('<a ')}/{low.count('</a>')}，「攝影」{page.count('攝影')} 次）")
 
 
 def table_rows(page):
@@ -469,7 +471,7 @@ def taichung():
                 time.sleep(1)
             except Exception as e:  # noqa: BLE001
                 log("  內文讀取失敗", url, repr(e)[:80])
-            out.append(club_item(org, kind, title, url, posted, **(d or title_dates(title, kind, p))))
+            out.append(club_item(org, kind, title, url, posted, **(d or title_dates(title, kind, p) or month_only(title))))
     return out
 
 
@@ -493,26 +495,18 @@ def newtaipei():
     return out
 
 
+LABELLED = re.compile(r"([\u4e00-\u9fff]{2,8})\s*[-－–—]\s*(.+?)\s*(?:[(（]\s*(20\d\d[^()（）]*)[)）])?\s*$")
+
+
 def labelled_links(page):
-    """首頁格式：「攝影比賽-」後面接標題連結，再接同網址的日期連結。"""
-    label, cur, found = "", None, {}
-    for kind, val, attrs in Tokens(page).out:
-        if kind == "<" and val == "a" and attrs.get("href"):
-            cur = attrs["href"].strip()
-            if label and cur not in found:
-                found[cur] = [label, []]
-                label = ""
-            if cur in found:
-                found[cur][1].append("")
-        elif kind == ">" and val == "a":
-            cur = None
-        elif kind == "t":
-            if cur in found:
-                found[cur][1][-1] += val
-            elif cur is None:
-                m = re.search(r"([\u4e00-\u9fff]{2,8})\s*[-－]\s*$", val)
-                label = m.group(1) if m else label
-    return [(lab, href, squash(t[0]), squash(" ".join(t[1:]))) for href, (lab, t) in found.items() if t]
+    """首頁格式：一列一則「攝影比賽-標題(2026.12.21)」。整列一起讀，連結沒有關閉也不影響。"""
+    out, seen = [], set()
+    for cells, href, _ in table_rows(page):
+        m = next((m for m in map(LABELLED.match, cells) if m), None)
+        if m and href and href not in seen:
+            seen.add(href)
+            out.append((m.group(1), href.strip(), m.group(2), m.group(3) or ""))
+    return out
 
 
 def taipei():
