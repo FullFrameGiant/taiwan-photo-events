@@ -2022,7 +2022,7 @@
   {
    "id": "milkyway",
    "name": "夏季銀河",
-   "cat": "nature",
+   "cat": "sky",
    "region": "中",
    "city": "南投縣",
    "place": "合歡山暗空公園、日月潭等",
@@ -2263,6 +2263,1308 @@
    "editions": [],
    "past": [],
    "match": []
+  },
+  {
+   "id": "met-qua",
+   "name": "象限儀座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-01-04",
+     "e": "2027-01-04",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-01-04T11:25",
+     "best": [
+      "2027-01-04T03:30",
+      "2027-01-04T05:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 3:45 升起，亮面 14%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2028-01-05",
+     "e": "2028-01-05",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-01-04T17:31",
+     "best": [
+      "2028-01-05T02:00",
+      "2028-01-05T05:30"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2029-01-04",
+     "e": "2029-01-04",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-01-03T23:38",
+     "best": [
+      "2029-01-04T02:00",
+      "2029-01-04T05:00"
+     ],
+     "vis": "low",
+     "mt": "整段都有月亮，亮面 88%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2030-01-04",
+     "e": "2030-01-04",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-01-04T05:48",
+     "best": [
+      "2030-01-04T03:30",
+      "2030-01-04T05:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2031-01-04",
+     "e": "2031-01-04",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-01-04T11:59",
+     "best": [
+      "2031-01-04T03:30",
+      "2031-01-04T05:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "象限儀座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/QUADRANTID_meteor_on_January_3_2009.jpg/960px-QUADRANTID_meteor_on_January_3_2009.jpg",
+     "by": "Brocken Inaglory",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "y": "2009",
+     "page": "https://commons.wikimedia.org/wiki/File:QUADRANTID_meteor_on_January_3_2009.jpg",
+     "cap": "曙光中的象限儀座流星"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Geminid_meteor_compilation_%2851761262750%29.jpg/960px-Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "by": "Paul Balfe",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "cap": "雙子座流星雨疊圖，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "qua",
+    "zhr": 80,
+    "big": true,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "fs",
+     "lp",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點半夜後才從東北方升起，越接近天亮越高；高峰只有幾小時。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-lyr",
+   "name": "天琴座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-04-22",
+     "e": "2027-04-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-04-23T09:41",
+     "best": [
+      "2027-04-22T23:00",
+      "2027-04-23T04:00"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 96%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2028-04-22",
+     "e": "2028-04-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-04-22T15:52",
+     "best": [
+      "2028-04-22T22:30",
+      "2028-04-23T04:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 4:12 升起，亮面 4%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2029-04-23",
+     "e": "2029-04-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-04-22T22:01",
+     "best": [
+      "2029-04-23T00:30",
+      "2029-04-23T04:00"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 1:21 下山，亮面 61%",
+     "q": "普通"
+    },
+    {
+     "s": "2030-04-22",
+     "e": "2030-04-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-04-23T04:10",
+     "best": [
+      "2030-04-22T22:00",
+      "2030-04-23T04:00"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 23:00 升起，亮面 71%",
+     "q": "普通"
+    },
+    {
+     "s": "2031-04-22",
+     "e": "2031-04-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-04-23T10:15",
+     "best": [
+      "2031-04-22T23:00",
+      "2031-04-23T04:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "天琴座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg/960px-Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "by": "BLMUtah",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "cap": "地景、銀河與流星，同題材參考"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Geminid_meteor_compilation_%2851761262750%29.jpg/960px-Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "by": "Paul Balfe",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "cap": "雙子座流星雨疊圖，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "lyr",
+    "zhr": 18,
+    "big": true,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點晚上 10 點後升起，後半夜最高。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-eta",
+   "name": "寶瓶座η流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-05-07",
+     "e": "2027-05-07",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-05-06T23:11",
+     "best": [
+      "2027-05-07T03:00",
+      "2027-05-07T04:00"
+     ],
+     "vis": "low",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2028-05-06",
+     "e": "2028-05-06",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-05-06T05:21",
+     "best": [
+      "2028-05-06T03:30",
+      "2028-05-06T04:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2029-05-07",
+     "e": "2029-05-07",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-05-06T11:38",
+     "best": [
+      "2029-05-07T02:30",
+      "2029-05-07T04:00"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 36%，背對月亮拍",
+     "q": "普通"
+    },
+    {
+     "s": "2030-05-07",
+     "e": "2030-05-07",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-05-06T17:37",
+     "best": [
+      "2030-05-07T02:30",
+      "2030-05-07T04:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2031-05-07",
+     "e": "2031-05-07",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-05-06T23:46",
+     "best": [
+      "2031-05-07T02:30",
+      "2031-05-07T04:00"
+     ],
+     "vis": "low",
+     "mt": "整段都有月亮，亮面 100%，暗的流星看不到",
+     "q": "差"
+    }
+   ],
+   "q": "寶瓶座η流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg/960px-Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "by": "Jim Vajda",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "cap": "3.5 小時內的 19 張疊圖，同題材參考"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg/960px-Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "by": "Joshua Tree National Park",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "cap": "用前景剪影帶出比例，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "eta",
+    "zhr": 50,
+    "big": true,
+    "spots": [
+     "lp",
+     "tt",
+     "hh",
+     "al"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點凌晨 2 點前後才從東方升起，高度低，拍貼著地平線的長尾流星；高峰平緩，前後兩三天都有機會。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-sda",
+   "name": "寶瓶座δ南流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-07-31",
+     "e": "2027-08-01",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-08-01T03:37",
+     "best": [
+      "2027-07-31T22:00",
+      "2027-08-01T04:00"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 3:47 升起，亮面 4%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2028-07-31",
+     "e": "2028-07-31",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-07-31T09:47",
+     "best": [
+      "2028-07-31T00:00",
+      "2028-07-31T04:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 0:27 下山，亮面 71%",
+     "q": "普通"
+    },
+    {
+     "s": "2029-07-31",
+     "e": "2029-08-01",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-07-31T16:03",
+     "best": [
+      "2029-07-31T22:00",
+      "2029-08-01T04:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 22:03 升起，亮面 66%",
+     "q": "普通"
+    },
+    {
+     "s": "2030-07-31",
+     "e": "2030-08-01",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-07-31T22:00",
+     "best": [
+      "2030-07-31T22:00",
+      "2030-08-01T04:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2031-08-01",
+     "e": "2031-08-01",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-08-01T04:10",
+     "best": [
+      "2031-08-01T03:30",
+      "2031-08-01T04:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "寶瓶座δ南流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg/960px-Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "by": "Joshua Tree National Park",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "cap": "用前景剪影帶出比例，同題材參考"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg/960px-Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "by": "Jim Vajda",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "cap": "3.5 小時內的 19 張疊圖，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "sda",
+    "zhr": 25,
+    "big": false,
+    "spots": [
+     "lp",
+     "tt",
+     "hh",
+     "al"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點在南方，選南側沒有山擋住的地方；高峰平緩，前後幾天都可以。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-per",
+   "name": "英仙座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-08-13",
+     "e": "2027-08-13",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-08-13T16:11",
+     "best": [
+      "2027-08-13T02:00",
+      "2027-08-13T04:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2028-08-12",
+     "e": "2028-08-13",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-08-12T22:28",
+     "best": [
+      "2028-08-12T23:30",
+      "2028-08-13T04:00"
+     ],
+     "vis": "ok",
+     "mt": "整段都有月亮，亮面 57%，背對月亮拍",
+     "q": "普通"
+    },
+    {
+     "s": "2029-08-12",
+     "e": "2029-08-13",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-08-13T04:36",
+     "best": [
+      "2029-08-12T23:30",
+      "2029-08-13T04:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2030-08-12",
+     "e": "2030-08-12",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-08-13T10:38",
+     "best": [
+      "2030-08-12T04:00",
+      "2030-08-12T04:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2031-08-13",
+     "e": "2031-08-14",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-08-13T16:51",
+     "best": [
+      "2031-08-13T23:00",
+      "2031-08-14T04:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 2:11 升起，亮面 16%，影響小",
+     "q": "佳"
+    }
+   ],
+   "q": "英仙座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg/960px-Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "by": "Joshua Tree National Park",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "cap": "用前景剪影帶出比例"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg/960px-Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "by": "Jim Vajda",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_at_Mojave_National_Preserve_%2851374983157%29_%28cropped%29.jpg",
+     "cap": "3.5 小時內的 19 張疊圖"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg/960px-Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "by": "BLMUtah",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "cap": "地景、銀河與流星"
+    }
+   ],
+   "meteor": {
+    "id": "per",
+    "zhr": 110,
+    "big": true,
+    "spots": [
+     "hh",
+     "tt",
+     "fs",
+     "lp",
+     "tp",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "晚上 8 點半後輻射點升起，午夜後數量最多。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-dra",
+   "name": "天龍座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-10-09",
+     "e": "2027-10-09",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-10-09T15:23",
+     "best": [
+      "2027-10-09T19:00",
+      "2027-10-09T21:30"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 68%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2028-10-08",
+     "e": "2028-10-08",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-10-08T21:36",
+     "best": [
+      "2028-10-08T19:00",
+      "2028-10-08T20:30"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 20:36 升起，亮面 80%",
+     "q": "普通"
+    },
+    {
+     "s": "2029-10-08",
+     "e": "2029-10-08",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-10-09T03:45",
+     "best": [
+      "2029-10-08T19:00",
+      "2029-10-08T23:00"
+     ],
+     "vis": "low",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2030-10-09",
+     "e": "2030-10-09",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-10-09T09:54",
+     "best": [
+      "2030-10-09T19:00",
+      "2030-10-09T21:30"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 96%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2031-10-09",
+     "e": "2031-10-09",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-10-09T16:10",
+     "best": [
+      "2031-10-09T19:00",
+      "2031-10-09T21:30"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "天龍座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Geminid_meteor_compilation_%2851761262750%29.jpg/960px-Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "by": "Paul Balfe",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "cap": "雙子座流星雨疊圖，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "dra",
+    "zhr": 5,
+    "big": false,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點入夜時最高，天黑後馬上拍。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-ori",
+   "name": "獵戶座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-10-22",
+     "e": "2027-10-22",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-10-22T08:37",
+     "best": [
+      "2027-10-22T00:00",
+      "2027-10-22T04:30"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 60%，背對月亮拍",
+     "q": "普通"
+    },
+    {
+     "s": "2028-10-20",
+     "e": "2028-10-21",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-10-21T14:39",
+     "best": [
+      "2028-10-20T23:30",
+      "2028-10-21T04:30"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2029-10-21",
+     "e": "2029-10-21",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-10-21T20:53",
+     "best": [
+      "2029-10-21T05:00",
+      "2029-10-21T04:30"
+     ],
+     "vis": "low",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2030-10-21",
+     "e": "2030-10-22",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-10-22T03:07",
+     "best": [
+      "2030-10-21T23:30",
+      "2030-10-22T04:30"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 1:17 升起，亮面 29%",
+     "q": "普通"
+    },
+    {
+     "s": "2031-10-22",
+     "e": "2031-10-22",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-10-22T09:14",
+     "best": [
+      "2031-10-22T00:00",
+      "2031-10-22T04:30"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "獵戶座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg/960px-Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "by": "BLMUtah",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_in_Valley_of_the_Gods_%2830640291052%29.jpg",
+     "cap": "地景、銀河與流星，同題材參考"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg/960px-Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "by": "Joshua Tree National Park",
+     "lic": "Public domain",
+     "licUrl": "",
+     "y": "",
+     "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_above_a_Joshua_tree_%2853433001697%29.jpg",
+     "cap": "用前景剪影帶出比例，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "ori",
+    "zhr": 20,
+    "big": true,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點午夜後升高，流星快、常留下餘痕；高峰平緩。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-leo",
+   "name": "獅子座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-11-18",
+     "e": "2027-11-18",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-11-18T13:59",
+     "best": [
+      "2027-11-18T01:30",
+      "2027-11-18T04:30"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 83%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2028-11-18",
+     "e": "2028-11-18",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-11-17T20:00",
+     "best": [
+      "2028-11-18T01:00",
+      "2028-11-18T05:00"
+     ],
+     "vis": "low",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2029-11-18",
+     "e": "2029-11-18",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-11-18T02:12",
+     "best": [
+      "2029-11-18T04:00",
+      "2029-11-18T05:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2030-11-18",
+     "e": "2030-11-18",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-11-18T08:29",
+     "best": [
+      "2030-11-18T01:30",
+      "2030-11-18T04:30"
+     ],
+     "vis": "day",
+     "mt": "整段都有月亮，亮面 55%，背對月亮拍",
+     "q": "普通"
+    },
+    {
+     "s": "2031-11-18",
+     "e": "2031-11-18",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-11-18T14:36",
+     "best": [
+      "2031-11-18T01:30",
+      "2031-11-18T05:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "獅子座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_Geminid_Fireball_%28ann23043v%29.jpg/960px-The_Geminid_Fireball_%28ann23043v%29.jpg",
+     "by": "Jianfeng Dai/IAU OAE",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Geminid_Fireball_%28ann23043v%29.jpg",
+     "cap": "雙子座的明亮火流星，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "leo",
+    "zhr": 15,
+    "big": false,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點午夜後從東方升起，流星速度最快。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-gem",
+   "name": "雙子座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2027-12-14",
+     "e": "2027-12-15",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-12-15T03:53",
+     "best": [
+      "2027-12-14T21:30",
+      "2027-12-15T05:00"
+     ],
+     "vis": "ok",
+     "mt": "整段都有月亮，亮面 98%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2028-12-13",
+     "e": "2028-12-14",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-12-14T09:57",
+     "best": [
+      "2028-12-13T21:30",
+      "2028-12-14T05:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 4:37 升起，亮面 7%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2029-12-14",
+     "e": "2029-12-15",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-12-14T16:05",
+     "best": [
+      "2029-12-14T22:30",
+      "2029-12-15T05:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 1:25 下山，亮面 69%",
+     "q": "普通"
+    },
+    {
+     "s": "2030-12-14",
+     "e": "2030-12-15",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-12-14T22:23",
+     "best": [
+      "2030-12-14T20:00",
+      "2030-12-15T05:00"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 21:03 升起，亮面 82%",
+     "q": "普通"
+    },
+    {
+     "s": "2031-12-14",
+     "e": "2031-12-15",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-12-15T04:30",
+     "best": [
+      "2031-12-14T21:30",
+      "2031-12-15T05:00"
+     ],
+     "vis": "ok",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "雙子座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Geminid_meteor_compilation_%2851761262750%29.jpg/960px-Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "by": "Paul Balfe",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "cap": "雙子座流星雨疊圖"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_Geminid_Fireball_%28ann23043v%29.jpg/960px-The_Geminid_Fireball_%28ann23043v%29.jpg",
+     "by": "Jianfeng Dai/IAU OAE",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2023",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Geminid_Fireball_%28ann23043v%29.jpg",
+     "cap": "雙子座的明亮火流星"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Annual_Cosmic_Fireworks_over_Kitt_Peak_%28iotw2424a%29.jpg/960px-Annual_Cosmic_Fireworks_over_Kitt_Peak_%28iotw2424a%29.jpg",
+     "by": "KPNO/NOIRLab/NSF/AURA",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "y": "2024",
+     "page": "https://commons.wikimedia.org/wiki/File:Annual_Cosmic_Fireworks_over_Kitt_Peak_%28iotw2424a%29.jpg",
+     "cap": "天文台上空的雙子座流星雨"
+    }
+   ],
+   "meteor": {
+    "id": "gem",
+    "zhr": 150,
+    "big": true,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "晚上 7 點後輻射點升起，半夜接近天頂，整晚都能拍。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  },
+  {
+   "id": "met-urs",
+   "name": "小熊座流星雨",
+   "cat": "sky",
+   "region": "全",
+   "city": "全台",
+   "place": "合歡山暗空公園、阿里山、塔塔加、墾丁龍磐等低光害處",
+   "editions": [
+    {
+     "s": "2026-12-22",
+     "e": "2026-12-22",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2026-12-23T06:08",
+     "best": [
+      "2026-12-22T04:30",
+      "2026-12-22T05:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    },
+    {
+     "s": "2027-12-22",
+     "e": "2027-12-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2027-12-23T12:21",
+     "best": [
+      "2027-12-22T23:30",
+      "2027-12-23T05:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 2:21 升起，亮面 24%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2028-12-22",
+     "e": "2028-12-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2028-12-22T18:19",
+     "best": [
+      "2028-12-22T22:30",
+      "2028-12-23T05:00"
+     ],
+     "vis": "ok",
+     "mt": "月亮約 22:49 下山，亮面 41%",
+     "q": "普通"
+    },
+    {
+     "s": "2029-12-22",
+     "e": "2029-12-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2029-12-23T00:34",
+     "best": [
+      "2029-12-22T23:00",
+      "2029-12-23T05:00"
+     ],
+     "vis": "ok",
+     "mt": "整段都有月亮，亮面 96%，暗的流星看不到",
+     "q": "差"
+    },
+    {
+     "s": "2030-12-23",
+     "e": "2030-12-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2030-12-23T06:48",
+     "best": [
+      "2030-12-23T00:00",
+      "2030-12-23T05:00"
+     ],
+     "vis": "day",
+     "mt": "月亮約 4:48 升起，亮面 5%，影響小",
+     "q": "佳"
+    },
+    {
+     "s": "2031-12-23",
+     "e": "2031-12-23",
+     "url": "https://www.imo.net/meteor-shower-calendar-2027/",
+     "by": "國際流星組織（IMO）",
+     "peak": "2031-12-23T12:53",
+     "best": [
+      "2031-12-23T02:00",
+      "2031-12-23T05:00"
+     ],
+     "vis": "day",
+     "mt": "這段時間沒有月光",
+     "q": "佳"
+    }
+   ],
+   "q": "小熊座流星雨",
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Geminid_meteor_compilation_%2851761262750%29.jpg/960px-Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "by": "Paul Balfe",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "y": "2021",
+     "page": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_compilation_%2851761262750%29.jpg",
+     "cap": "雙子座流星雨疊圖，同題材參考"
+    }
+   ],
+   "meteor": {
+    "id": "urs",
+    "zhr": 10,
+    "big": false,
+    "spots": [
+     "hh",
+     "al",
+     "tt",
+     "lp",
+     "fs",
+     "ym"
+    ]
+   },
+   "notes": {
+    "lens": "14–24mm f/2.8 或更亮的廣角，視野越大越容易拍到",
+    "set": "腳架、手動對焦到無限遠；ISO 3200–6400、f/2.8、10–20 秒，間隔連拍整晚再挑片疊圖",
+    "spot": "輻射點在正北方，數量少。鏡頭朝離輻射點 40–60 度的暗處，流星尾巴較長",
+    "safe": "高山清晨接近零度，多帶電池和除霧帶；只用紅光照明，不要走近路緣和崖邊"
+   },
+   "past": [],
+   "match": []
+  }
+ ],
+ "spots": {
+  "hh": {
+   "short": "合歡山",
+   "name": "合歡山暗空公園（鳶峰）",
+   "area": "南投仁愛",
+   "q": "合歡山國際暗空公園 鳶峰停車場",
+   "note": "停好車 3 分鐘內要關掉對外燈光。週末與連假的凌晨，台 14 甲線部分路段要 3 人以上共乘；冬天可能雪季管制，出發前查公路局公告。",
+   "src": "https://www.linselect.com.tw/blog/posts/meteor-shower-viewing-spots"
+  },
+  "al": {
+   "short": "阿里山",
+   "name": "阿里山（小笠原山、祝山）",
+   "area": "嘉義阿里山",
+   "q": "小笠原山觀景台",
+   "note": "園區全年 24 小時開放，住在園區內或附近最方便，不用半夜開山路。園區禁止空拍。",
+   "src": "https://www.linselect.com.tw/blog/posts/meteor-shower-viewing-spots"
+  },
+  "tt": {
+   "short": "塔塔加",
+   "name": "塔塔加",
+   "area": "南投信義、嘉義阿里山交界",
+   "q": "塔塔加遊客中心",
+   "note": "台 21 線往塔塔加每天 17:30 到隔天 7:00 封閉，晚上只能從阿里山走台 18 線進去。",
+   "src": "https://www.linselect.com.tw/blog/posts/meteor-shower-viewing-spots"
+  },
+  "lp": {
+   "short": "墾丁龍磐",
+   "name": "墾丁龍磐公園",
+   "area": "屏東恆春",
+   "q": "龍磐公園",
+   "note": "南方與東方海面視野開闊，冬天比北部容易放晴。邊緣是斷崖，腳架不要靠近崖邊；冬季風大。",
+   "src": "https://www.linselect.com.tw/blog/posts/meteor-shower-viewing-spots"
+  },
+  "fs": {
+   "short": "福壽山",
+   "name": "福壽山、武陵農場",
+   "area": "台中和平",
+   "q": "福壽山農場",
+   "note": "高海拔、光害少，適合住一晚慢慢拍。夜間能不能進出請先問農場。",
+   "src": "https://www.businesstoday.com.tw/article/category/183030/post/202612100028/"
+  },
+  "tp": {
+   "short": "太平山",
+   "name": "太平山翠峰湖",
+   "area": "宜蘭大同",
+   "q": "太平山翠峰湖",
+   "note": "適合夏季。園區有開放時間，要拍整晚請先訂太平山莊。",
+   "src": "https://www.businesstoday.com.tw/article/category/183030/post/202612100028/"
+  },
+  "ym": {
+   "short": "陽明山",
+   "name": "陽明山擎天崗、冷水坑、小油坑",
+   "area": "台北、新北",
+   "q": "擎天崗",
+   "note": "離台北最近，但光害比高山明顯，只容易拍到亮的流星；當作備案。",
+   "src": "https://www.businesstoday.com.tw/article/category/183030/post/202612100028/"
+  }
+ },
+ "news": [
+  {
+   "id": "qua",
+   "title": "臺北天文館2027天象年鑑出爐 流星雨1月搶先登場",
+   "date": "2026-12-14",
+   "src": "Yahoo 新聞",
+   "url": "https://tw.news.yahoo.com/%E8%87%BA%E5%8C%97%E5%A4%A9%E6%96%87%E9%A4%A82027%E5%A4%A9%E8%B1%A1%E5%B9%B4%E9%91%91%E5%87%BA%E7%88%90-%E6%B5%81%E6%98%9F%E9%9B%A81%E6%9C%88%E6%90%B6%E5%85%88%E7%99%BB%E5%A0%B4-021919784.html"
+  },
+  {
+   "id": "qua",
+   "title": "2027年重要天象表出爐！1月追大型流星雨 台灣可見2次月食",
+   "date": "2026-12-06",
+   "src": "台視新聞",
+   "url": "https://news.ttv.com.tw/news/11512060010600I"
+  },
+  {
+   "id": "qua",
+   "title": "2027天文年鑑出爐！台灣可見2次月食 1/4就能看到流星雨",
+   "date": "2026-12-06",
+   "src": "CTWANT",
+   "url": "https://www.ctwant.com/article/510103/"
   }
  ]
 }

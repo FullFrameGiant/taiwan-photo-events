@@ -18,7 +18,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urlencode, urljoin, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -29,6 +29,7 @@ UA = ("Mozilla/5.0 (compatible; taiwan-photo-events/1.0; "
       "+https://github.com/FullFrameGiant/taiwan-photo-events)")
 
 CAL = "https://www.taiwan.net.tw/m1.aspx?sNo=0001019"
+CLUB_REST = 6  # 小時
 OPEN_DATA = "https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip"
 
 # 名稱出現這些字才視為適合拍照的官方活動
@@ -586,6 +587,94 @@ def alive(it):
     return (TODAY - dt.date.fromisoformat(it["posted"])).days <= 45
 
 
+# ---------- 流星雨：天文館預報與新聞搜尋 ----------
+SKY = "https://tam.gov.taipei/OpenData.aspx?SN=D386D761E24960D0"
+GDELT = "https://api.gdeltproject.org/api/v2/doc/doc?"
+SHOWERS = {"qua": "象限儀", "lyr": "天琴", "per": "英仙", "dra": "天龍", "ori": "獵戶", "leo": "獅子", "gem": "雙子", "urs": "小熊"}
+MEDIA = {"cna.com.tw": "中央社", "ltn.com.tw": "自由時報", "udn.com": "聯合新聞網", "yahoo.com": "Yahoo 新聞", "ettoday.net": "ETtoday",
+         "tvbs.com.tw": "TVBS 新聞", "setn.com": "三立新聞", "chinatimes.com": "中時新聞網", "nownews.com": "NOWnews", "pts.org.tw": "公視新聞",
+         "ttv.com.tw": "台視新聞", "cts.com.tw": "華視新聞", "ctwant.com": "CTWANT", "newtalk.tw": "Newtalk", "storm.mg": "風傳媒",
+         "ebc.net.tw": "東森新聞", "mirrormedia.mg": "鏡週刊", "businesstoday.com.tw": "今周刊", "businessweekly.com.tw": "商業周刊",
+         "ctee.com.tw": "工商時報", "taiwanhot.net": "台灣好新聞", "pchome.com.tw": "PChome 新聞", "yam.com": "蕃新聞", "epochtimes.com": "大紀元"}
+
+
+def shower_of(title, month=0, peaks=()):
+    """從標題判斷是哪一場流星雨；沒寫星座時，用標題裡的日期比對極大日期。"""
+    for sid, name in SHOWERS.items():
+        if name in title:
+            return sid
+    m = re.search(r"(\d{1,2})\s*(?:月|/\d)", title)
+    month = int(m.group(1)) if m and 1 <= int(m.group(1)) <= 12 else month
+    if "寶瓶" in title:
+        return "sda" if "δ" in title or "南流星雨" in title or month > 6 else "eta"
+    for m in re.finditer(r"(\d{1,2})\s*[/月]\s*(\d{1,2})", title):
+        for sid, d in peaks:
+            if (d.month, d.day) == (int(m.group(1)), int(m.group(2))):
+                return sid
+    return ""
+
+
+def museum():
+    """臺北市立天文館「天象預報」開放資料。內文可能有沒跳脫的引號，所以逐筆讀，不用 json 解析。"""
+    page = text_of(fetch(SKY))
+    recs = re.findall(r'"Source":\s*"([^"]*)",\s*"title":\s*"(.*?)",\s*"內容":\s*"(.*?)"\s*[,}]\s*\n', page, re.S)
+    if not recs:
+        raise unexpected(page)
+    out = []
+    for url, title, body in recs:
+        r = find_ranges(title)
+        if "流星雨" not in title or "白晝" in title or not r:
+            continue
+        d, body = r[0][0], squash(html.unescape(re.sub(r"<[^>]+>", " ", body)).replace("\\n", " ").replace("\\r", " "))
+        if not TODAY - dt.timedelta(days=2) <= d <= TODAY + dt.timedelta(days=120):
+            continue
+        say = [x for x in re.split(r"[。；]", body) if "極大" in x and re.search(r"\d\s*(?:日|時|點)", x)]
+        say.sort(key=lambda x: not re.search(r"\d\s*(?:時|點|:\d\d)", x))
+        out.append({"id": shower_of(title, d.month), "date": str(d), "title": re.sub(r"\s*★+\s*$", "", re.sub(r"^[\d/]+\s*", "", title)),
+                    "url": url, "say": say[0].strip()[:90] if say else ""})
+    return out
+
+
+def meteor_news(peaks):
+    """GDELT 開放新聞搜尋：近兩個月台灣媒體標題含「流星雨」的報導。對方限制頻率，被擋就等久一點再試。"""
+    q = urlencode({"query": '("meteor shower" OR "meteor showers" OR geminids OR perseids OR quadrantids) sourcecountry:taiwan',
+                   "mode": "artlist", "format": "json", "maxrecords": 150, "timespan": "2months", "sort": "datedesc"})
+    err = None
+    for wait in (0, 15, 30, 60, 90):
+        time.sleep(wait)
+        try:
+            page = text_of(fetch(GDELT + q, tries=1, timeout=90))
+            arts = json.loads(page, strict=False).get("articles", [])
+            break
+        except Exception as e:  # noqa: BLE001
+            err = e
+            log("  新聞搜尋稍後再試", repr(e)[:80])
+    else:
+        raise err
+    out, seen = [], set()
+    for a in arts:
+        title = re.sub(r"(?<=[\u3000-\u9fff\uff00-\uffef])\s+(?=[\u3000-\u9fff\uff00-\uffef])", "", squash(html.unescape(a.get("title", ""))))
+        m = re.match(r"(20\d\d)(\d\d)(\d\d)", a.get("seendate", ""))
+        if "流星雨" not in title or not m or not a.get("url", "").startswith("http"):
+            continue
+        k = norm(title)[:16]
+        if k in seen:
+            continue
+        seen.add(k)
+        host = urlsplit(a["url"]).hostname or ""
+        src = next((v for d, v in MEDIA.items() if host == d or host.endswith("." + d)), re.sub(r"^www\.", "", host))
+        day = mkdate(*m.groups())
+        out.append({"id": shower_of(title, day.month, peaks), "title": title[:80], "date": str(day), "src": src, "url": a["url"]})
+    return out
+
+
+def recent(stamp, hours):
+    try:
+        return NOW.replace(tzinfo=None) - dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M") < dt.timedelta(hours=hours)
+    except (TypeError, ValueError):
+        return False
+
+
 def main():
     events = json.loads((DATA / "events.json").read_text("utf-8"))["events"]
     path = DATA / "auto.json"
@@ -597,12 +686,12 @@ def main():
     def run(name, url, fn, count):
         try:
             v = fn()
-            sources.append({"name": name, "url": url, "ok": True, "n": count(v), "at": stamp})
+            sources.append({"name": name, "url": url, "ok": True, "n": count(v), "at": stamp, "tried": stamp})
             log("OK ", name, count(v))
             return v
         except Exception as e:  # noqa: BLE001
             last = old_src.get(name, {}).get("at", "")
-            sources.append({"name": name, "url": url, "ok": False, "n": 0, "at": last, "err": type(e).__name__})
+            sources.append({"name": name, "url": url, "ok": False, "n": 0, "at": last, "tried": stamp, "err": type(e).__name__})
             log("ERR", name, repr(e)[:200])
             return None
 
@@ -619,10 +708,28 @@ def main():
         [x for x in old.get("extra", []) if x["by"] == "觀光署開放資料" and x["e"] >= str(TODAY)]
     res["extra"] = dedupe(res["extra"], events)
 
+    peaks = [(ev["meteor"]["id"], dt.date.fromisoformat(x["peak"][:10])) for ev in events if ev.get("meteor") for x in ev["editions"][:1]]
+    was = old.get("meteor", {})
+    sky = run("臺北市立天文館天象預報", "https://tam.gov.taipei/News.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411", museum, len)
+    if sky is None:
+        sky = [x for x in was.get("sky", []) if x["date"] >= str(TODAY - dt.timedelta(days=2))]
+    got = run("流星雨新聞搜尋（GDELT）", "https://www.gdeltproject.org/", lambda: meteor_news(peaks), len) or []
+    urls = {x["url"] for x in got}
+    news = got + [x for x in was.get("news", []) if x["url"] not in urls]
+    news = [x for x in news if x["date"] >= str(TODAY - dt.timedelta(days=60))]
+    res["meteor"] = {"sky": sky, "news": sorted(news, key=lambda x: x["date"], reverse=True)[:60]}
+
     home = {"臺中市攝影學會": "https://www.taichungphoto.org.tw/", "台北攝影學會": "http://www.photo.org.tw/",
             "新北市攝影學會": "http://www.tcps.org.tw/", "桃園攝影學會": "https://www.tps.tw/",
             "彰化縣攝影學會": "http://www.changhuaphoto.org.tw/"}
     for name, fn in CLUBS.items():
+        # 學會網站都是小主機：六小時內抓過就不再去，避免手動連按時造成負擔或被擋
+        prev = old_src.get(name, {})
+        if recent(max(prev.get("tried", ""), prev.get("at", "")), CLUB_REST):
+            log("略過", name, "六小時內抓過")
+            sources.append(prev)
+            res["clubs"] += [c for c in old.get("clubs", []) if c["org"] == name and alive(c)]
+            continue
         got = run(name, home[name], fn, len)
         if got is None:
             got = [c for c in old.get("clubs", []) if c["org"] == name]
