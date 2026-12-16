@@ -164,7 +164,7 @@ function home() {
   ${strip.length ? `<section class="sec"><h2>未來 90 天檔期</h2>${gantt(strip, TODAY, 90, firsts(TODAY, 3).filter(d => diff(TODAY, d) < 88))}<a class="more" href="#year">看全年檔期</a></section>` : ''}
   ${Object.entries(groups).map(([k, a]) => `<section class="sec"><h2 class="mh">${+k.slice(5)} 月<small>${k.slice(0, 4)}</small></h2>${list(a)}</section>`).join('')}
   ${tbd.length ? `<section class="sec"><h2>日期還沒定</h2>${list(tbd)}</section>` : ''}
-  ${ex.length && !flt.cat && !flt.region ? `<details class="ex"><summary>其他官方活動 ${ex.length} 檔</summary><ul class="rows">${ex.map(x => `<li><${safe(x.url) ? `a href="${safe(x.url)}" target="_blank" rel="noopener"` : 'div'} class="row">${dayBox(x.s > TODAY ? x.s : x.e, false, x.s > TODAY ? '' : '到 ' + M(x.e) + ' 月')}<div><h3>${esc(x.name)}</h3><p class="st">${range(x)}</p><p>${esc([x.city, x.by].filter(Boolean).join('，'))}</p></div></${safe(x.url) ? 'a' : 'div'}></li>`).join('')}</ul></details>` : ''}
+  ${ex.length && !flt.cat && !flt.region ? `<details class="ex"><summary>其他官方活動 ${ex.length} 檔</summary><ul class="rows">${ex.map(x => `<li><a href="${safe(x.url) || 'https://www.google.com/search?q=' + encodeURIComponent(x.name)}" target="_blank" rel="noopener" class="row">${dayBox(x.s > TODAY ? x.s : x.e, false, x.s > TODAY ? '' : '到 ' + M(x.e) + ' 月')}<div><h3>${esc(x.name)}</h3><p class="st">${range(x)}</p><p>${esc([x.city, x.by].filter(Boolean).join('，'))}</p></div></a></li>`).join('')}</ul></details>` : ''}
   ${foot()}`;
 }
 
