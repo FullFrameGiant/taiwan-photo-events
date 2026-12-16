@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 20:18",
+ "generated": "2026-12-16 20:29",
  "matched": {
   "ntpc-xmas": [
    {
@@ -245,56 +245,100 @@
    "by": "觀光署開放資料"
   }
  ],
- "clubs": [],
+ "clubs": [
+  {
+   "org": "臺中市攝影學會",
+   "kind": "contest",
+   "title": "2026農田水利之美全國攝影大賽",
+   "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3029",
+   "posted": "2026-12-03",
+   "deadline": "2026-12-21"
+  },
+  {
+   "org": "彰化縣攝影學會",
+   "kind": "outing",
+   "title": "彰化縣攝影學會116年1月份攝影外拍活動",
+   "url": "http://www.changhuaphoto.org.tw/main.php?fid=01&page_name=news_detail&news_id=1202",
+   "posted": "2026-12-15",
+   "s": "2027-01-10",
+   "e": "2027-01-10"
+  },
+  {
+   "org": "臺中市攝影學會",
+   "kind": "contest",
+   "title": "社團法人臺中市攝影學會第33屆第二次會員大會暨大會盃【華麗轉身、流光之舞】",
+   "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3023",
+   "posted": "2026-11-19",
+   "s": "2027-01-17",
+   "e": "2027-01-17"
+  },
+  {
+   "org": "臺中市攝影學會",
+   "kind": "contest",
+   "title": "「中科拾光－精彩一瞬・四生共榮」攝影比賽",
+   "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3022",
+   "posted": "2026-11-17",
+   "deadline": "2027-02-28"
+  },
+  {
+   "org": "臺中市攝影學會",
+   "kind": "contest",
+   "title": "2027第四屆萬佛揚善攝影比賽",
+   "url": "https://www.taichungphoto.org.tw/news/news_detail.php?newsid=3018",
+   "posted": "2026-11-04",
+   "deadline": "2027-03-31"
+  }
+ ],
  "sources": [
   {
    "name": "觀光署活動年曆",
    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001019",
    "ok": true,
    "n": 236,
-   "at": "2026-12-16 20:18"
+   "at": "2026-12-16 20:29"
   },
   {
    "name": "觀光署開放資料",
    "url": "https://data.gov.tw/dataset/7778",
    "ok": true,
-   "n": 55,
-   "at": "2026-12-16 20:18"
+   "n": 53,
+   "at": "2026-12-16 20:29"
   },
   {
    "name": "臺中市攝影學會",
    "url": "https://www.taichungphoto.org.tw/",
    "ok": true,
-   "n": 0,
-   "at": "2026-12-16 20:18"
+   "n": 10,
+   "at": "2026-12-16 20:29"
   },
   {
    "name": "台北攝影學會",
    "url": "http://www.photo.org.tw/",
-   "ok": true,
+   "ok": false,
    "n": 0,
-   "at": "2026-12-16 20:18"
+   "at": "2026-12-16 20:18",
+   "err": "RuntimeError"
   },
   {
    "name": "新北市攝影學會",
    "url": "http://www.tcps.org.tw/",
    "ok": true,
    "n": 25,
-   "at": "2026-12-16 20:18"
+   "at": "2026-12-16 20:29"
   },
   {
    "name": "桃園攝影學會",
    "url": "https://www.tps.tw/",
    "ok": true,
    "n": 4,
-   "at": "2026-12-16 20:18"
+   "at": "2026-12-16 20:29"
   },
   {
    "name": "彰化縣攝影學會",
    "url": "http://www.changhuaphoto.org.tw/",
    "ok": true,
-   "n": 7,
-   "at": "2026-12-16 20:18"
+   "n": 5,
+   "at": "2026-12-16 20:29"
   }
  ]
 }
