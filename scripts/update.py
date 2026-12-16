@@ -598,20 +598,24 @@ MEDIA = {"cna.com.tw": "中央社", "ltn.com.tw": "自由時報", "udn.com": "�
          "ctee.com.tw": "工商時報", "taiwanhot.net": "台灣好新聞", "pchome.com.tw": "PChome 新聞", "yam.com": "蕃新聞", "epochtimes.com": "大紀元"}
 
 
-def shower_of(title, month=0, peaks=()):
-    """從標題判斷是哪一場流星雨；沒寫星座時，用標題裡的日期比對極大日期。"""
+def shower_of(title, day, peaks=()):
+    """判斷報導講的是哪一場：先看星座名稱，再看標題裡的日期、月份，都沒有就算發布後最近的一場。"""
     for sid, name in SHOWERS.items():
         if name in title:
             return sid
     m = re.search(r"(\d{1,2})\s*(?:月|/\d)", title)
-    month = int(m.group(1)) if m and 1 <= int(m.group(1)) <= 12 else month
+    month = int(m.group(1)) if m and 1 <= int(m.group(1)) <= 12 else 0
     if "寶瓶" in title:
-        return "sda" if "δ" in title or "南流星雨" in title or month > 6 else "eta"
+        return "sda" if "δ" in title or "南流星雨" in title or (month or day.month) > 6 else "eta"
     for m in re.finditer(r"(\d{1,2})\s*[/月]\s*(\d{1,2})", title):
-        for sid, d in peaks:
+        for sid, d, _ in peaks:
             if (d.month, d.day) == (int(m.group(1)), int(m.group(2))):
                 return sid
-    return ""
+    same = [x for x in peaks if x[1].month == month]
+    if same:
+        return max(same, key=lambda x: x[2])[0]
+    ahead = [x for x in peaks if x[1] >= day and x[2] >= 18]
+    return min(ahead, key=lambda x: x[1])[0] if ahead and not month else ""
 
 
 def museum():
@@ -630,41 +634,50 @@ def museum():
             continue
         say = [x for x in re.split(r"[。；]", body) if "極大" in x and re.search(r"\d\s*(?:日|時|點)", x)]
         say.sort(key=lambda x: not re.search(r"\d\s*(?:時|點|:\d\d)", x))
-        out.append({"id": shower_of(title, d.month), "date": str(d), "title": re.sub(r"\s*★+\s*$", "", re.sub(r"^[\d/]+\s*", "", title)),
-                    "url": url, "say": say[0].strip()[:90] if say else ""})
+        out.append({"id": shower_of(title, d), "date": str(d), "title": re.sub(r"\s*★+\s*$", "", re.sub(r"^[\d/]+\s*", "", title)),
+                    "url": url, "say": re.sub(r"^(.{20,80})，.*$", r"\1", say[0].strip()) if say else ""})
     return out
 
 
 def meteor_news(peaks):
-    """GDELT 開放新聞搜尋：近兩個月台灣媒體標題含「流星雨」的報導。對方限制頻率，被擋就等久一點再試。"""
-    q = urlencode({"query": '("meteor shower" OR "meteor showers" OR geminids OR perseids OR quadrantids) sourcecountry:taiwan',
-                   "mode": "artlist", "format": "json", "maxrecords": 150, "timespan": "2months", "sort": "datedesc"})
+    """GDELT 開放新聞搜尋：近三個月台灣媒體標題含「流星雨」的報導。
+
+    加上國家或時間條件時，對方會回傳空的結果，所以抓全部再自己挑。
+    對方限制頻率，被擋就等久一點再試。
+    """
+    q = urlencode({"query": '"meteor shower"', "mode": "artlist", "format": "json", "maxrecords": 250, "sort": "datedesc"})
     err = None
     for wait in (0, 15, 30, 60, 90):
         time.sleep(wait)
         try:
-            page = text_of(fetch(GDELT + q, tries=1, timeout=90))
-            arts = json.loads(page, strict=False).get("articles", [])
+            data = json.loads(text_of(fetch(GDELT + q, tries=1, timeout=90)), strict=False)
             break
         except Exception as e:  # noqa: BLE001
             err = e
             log("  新聞搜尋稍後再試", repr(e)[:80])
     else:
         raise err
+    arts = data.get("articles") or []
+    if not arts:
+        raise RuntimeError("新聞搜尋沒有回傳任何報導，條件可能失效")
     out, seen = [], set()
     for a in arts:
-        title = re.sub(r"(?<=[\u3000-\u9fff\uff00-\uffef])\s+(?=[\u3000-\u9fff\uff00-\uffef])", "", squash(html.unescape(a.get("title", ""))))
+        title = squash(html.unescape(a.get("title", "")))
+        title = re.sub(r"(?<=[\u3000-\u303f\uff00-\uffef])\s+|\s+(?=[\u3000-\u303f\uff00-\uffef])", "", title)
+        title = re.sub(r"\s*[|｜_]\s*[^|｜_]{1,14}$", "", title)
         m = re.match(r"(20\d\d)(\d\d)(\d\d)", a.get("seendate", ""))
-        if "流星雨" not in title or not m or not a.get("url", "").startswith("http"):
+        host = urlsplit(a.get("url", "")).hostname or ""
+        name = next((v for d, v in MEDIA.items() if host == d or host.endswith("." + d)), "")
+        if "流星雨" not in title or not m or not (name or host.endswith(".tw") or a.get("sourcecountry") == "Taiwan"):
             continue
         k = norm(title)[:16]
         if k in seen:
             continue
         seen.add(k)
-        host = urlsplit(a["url"]).hostname or ""
-        src = next((v for d, v in MEDIA.items() if host == d or host.endswith("." + d)), re.sub(r"^www\.", "", host))
         day = mkdate(*m.groups())
-        out.append({"id": shower_of(title, day.month, peaks), "title": title[:80], "date": str(day), "src": src, "url": a["url"]})
+        out.append({"id": shower_of(title, day, peaks), "title": title[:80], "date": str(day),
+                    "src": name or re.sub(r"^www\.", "", host), "url": a["url"]})
+    log("  新聞", len(arts), "則，台灣的流星雨報導", len(out), "則")
     return out
 
 
@@ -708,7 +721,7 @@ def main():
         [x for x in old.get("extra", []) if x["by"] == "觀光署開放資料" and x["e"] >= str(TODAY)]
     res["extra"] = dedupe(res["extra"], events)
 
-    peaks = [(ev["meteor"]["id"], dt.date.fromisoformat(x["peak"][:10])) for ev in events if ev.get("meteor") for x in ev["editions"][:1]]
+    peaks = [(ev["meteor"]["id"], dt.date.fromisoformat(x["peak"][:10]), ev["meteor"]["zhr"]) for ev in events if ev.get("meteor") for x in ev["editions"]]
     was = old.get("meteor", {})
     sky = run("臺北市立天文館天象預報", "https://tam.gov.taipei/News.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411", museum, len)
     if sky is None:

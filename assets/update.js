@@ -33,7 +33,7 @@ function updView() {
   <ol class="how"><li><a href="${NEW_KEY}" target="_blank" rel="noopener">打開 GitHub 建立金鑰頁</a>，名稱和權限已經填好</li><li>Repository access 選 Only select repositories，再選 taiwan-photo-events</li><li>確認 Permissions 裡有 Actions：Read and write</li><li>按 Generate token，複製後貼到下面</li></ol>
   <form id="keyf"><input type="text" name="username" value="taiwan-photo-events" autocomplete="username" hidden><label>GitHub 金鑰<input type="password" name="token" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="github_pat_ 開頭" required></label><p class="mut" id="keymsg">只存在這支手機的瀏覽器，不會放上網頁。</p><button class="btn">儲存並更新</button></form>
   <p class="mut" style="margin-top:12px">不想設定的話，也可以<a href="${FLOW_PAGE}" target="_blank" rel="noopener">到 GitHub 按 Run workflow</a>。</p>`;
-  const list = src.length ? `<h3>資料來源</h3><ul class="srcs">${src.map(s => `<li><i class="${s.ok ? '' : 'bad'}"></i><span>${esc(s.name)}</span><small>${s.ok ? '正常' : '沒抓到，用舊資料'}</small></li>`).join('')}</ul><p class="mut" style="margin-top:8px">學會網站 6 小時內只會去抓一次，避免被對方擋下。</p>` : '';
+  const list = src.length ? `<h3>資料來源</h3><ul class="srcs">${src.map(s => `<li><i class="${s.ok ? '' : 'bad'}"></i><span>${esc(s.name)}</span><small>${s.ok ? `正常，${+s.n || 0} 筆` : '沒抓到，用舊資料'}</small></li>`).join('')}</ul><p class="mut" style="margin-top:8px">學會網站 6 小時內只會去抓一次，避免被對方擋下。</p>` : '';
   return head + state + prog + act + list + (ghKey() && !run ? '<button class="more" data-updforget>移除這支手機上的金鑰</button>' : '');
 }
 function drawUpd() {
