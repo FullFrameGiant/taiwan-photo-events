@@ -1,7 +1,7 @@
 /* 以台灣的日曆紙為本：紅色封面、白色紙頁，
    週六綠字、週日紅字，推估日期用虛線框，日期頁的頁眉用題材顏色 */
 :root{
-  color-scheme:light dark;
+  color-scheme:light dark; /* 預設跟隨手機，data-theme 可以固定 */
   --bg:light-dark(#fff,#141615);
   --leaf:light-dark(#fff,#1f2321);
   --sunk:light-dark(#f1f3f0,#1c1f1d);
@@ -17,6 +17,9 @@
   --tabs:calc(58px + env(safe-area-inset-bottom));
   --pad:max(16px,env(safe-area-inset-left));
 }
+
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 
 /* 題材顏色：c 文字、t 淡底、f 實色、o 實色上的字 */
 .c-folk{--c:light-dark(#b8430a,#ffa57a);--t:light-dark(#ffe6d6,#43230f);--f:light-dark(#c94a0c,#b8430a);--o:light-dark(#ffffff,#ffffff)}
@@ -239,7 +242,7 @@ body.open{overflow:hidden}
 .news a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .news small{display:block;font-size:13px;color:var(--ink2)}
 
-/* 更新資料 */
+/* 設定與更新資料 */
 #upd{position:fixed;inset:auto 0 0;width:100%;max-width:680px;max-height:88dvh;margin:0 auto;border:0;padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
 #upd::backdrop{background:#0009}
 #upd:focus{outline:0}
@@ -250,6 +253,16 @@ body.open{overflow:hidden}
 #upd h3+p,#upd h3+ul{margin-top:4px}
 #upd .mut{color:var(--ink2);font-size:14px}
 #upd .btn{width:100%;margin-top:14px}
+#upd .btn.y{background:var(--f);color:var(--o);min-height:52px;font-size:17px}
+#upd .btn.y+.mut{text-align:center;margin-top:6px}
+#upd .seg{grid-template-columns:repeat(3,1fr);margin:8px 0 0}
+#upd .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+#upd details{margin-top:22px;border-top:1px solid var(--line)}
+#upd summary{min-height:50px;display:flex;align-items:center;font-size:15px;cursor:pointer}
+#upd summary::marker{content:""}
+#upd summary::-webkit-details-marker{display:none}
+#upd summary::after{content:"展開";margin-left:auto;font-size:14px;color:var(--ink2)}
+#upd details[open] summary::after{content:"收合"}
 #upd label{display:block;margin-top:12px;font-size:14px;font-weight:600}
 #upd input[type=password]{width:100%;min-height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--ink2);border-radius:6px;background:var(--leaf);color:var(--ink);font-size:16px}
 #upd ol.how{list-style:decimal;padding-left:22px;font-size:15px;line-height:1.65;margin-top:6px}

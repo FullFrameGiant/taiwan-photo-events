@@ -7,7 +7,7 @@
 ## 更新方式
 
 - **自動**：每月 1 號和 15 號，台灣時間 10:17 起執行（GitHub 忙碌時會晚一點）。
-- **網頁按鈕**：底部的「更新」。第一次要貼上自己的 GitHub 金鑰（fine-grained，只選這個 repo，權限只給 Actions：Read and write）。金鑰存在該手機瀏覽器的 localStorage，只送到 `api.github.com`，不會進 repo。同帳號底下其他 GitHub Pages 網頁共用同一個網域，理論上讀得到，所以不要給更大的權限。
+- **網頁按鈕**：右下角「設定」裡的「更新資料」。第一次要貼上自己的 GitHub 金鑰（fine-grained，只選這個 repo，權限只給 Actions：Read and write）。金鑰存在該手機瀏覽器的 localStorage，只送到 `api.github.com`，不會進 repo。同帳號底下其他 GitHub Pages 網頁共用同一個網域，理論上讀得到，所以不要給更大的權限。
 - **手動**：到 Actions 分頁，選「更新活動資料並發佈網頁」，按 Run workflow。
 - 修改檔案並推到 `main` 只會重新發佈網頁，不會重抓資料。
 - 學會網站 6 小時內只抓一次（`CLUB_REST`），避免造成對方負擔。
@@ -20,7 +20,8 @@
 | `data/clubs.json` | 人工核對過的學會活動，以及學會網站清單 |
 | `data/auto.json` | 程式自動抓取的結果，不要手動改 |
 | `scripts/update.py` | 抓取程式，只用 Python 標準函式庫 |
-| `assets/update.js` | 「更新」按鈕 |
+| `assets/update.js` | 「設定」視窗與更新資料 |
+| `assets/theme.js` | 主題：系統、淺色、深色，每支手機各自記住 |
 | `index.html`、`assets/`、`sw.js` | 網頁本身 |
 
 ## 日期怎麼決定
