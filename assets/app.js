@@ -208,28 +208,80 @@ function home() {
 }
 
 /* ---------- 月曆與全年檔期 ---------- */
-let cur = TODAY.slice(0, 7), sel = TODAY;
-const hits = d => EV.filter(e => !e.w.tbd && (e.w.days ? e.w.days.includes(d) : e.w.s <= d && e.w.e >= d));
+let cur = TODAY.slice(0, 7), sel = TODAY, dayAll = false, dayAnim = false;
+const cf = { cat: '', region: '' };
+/* 月曆多兩類：學會活動，以及還分不出題材的官方活動 */
+const CALCATS = { ...CATS, club: '學會', other: '其他' };
+const AREA = { 北: /[台臺]北|新北|基隆|桃園|新竹/, 中: /苗栗|[台臺]中|彰化|南投|雲林/, 南: /嘉義|[台臺]南|高雄|屏東/, 東: /宜蘭|花蓮|[台臺]東/, 離島: /澎湖|金門|連江|馬祖/ };
+const inArea = (t, g) => !g || AREA[g].test(t || '');
+/* 自動抓來的官方活動沒有題材欄，從名稱判斷；看不出來就歸「其他」 */
+const guessCat = n => /煙火/.test(n) ? 'firework' : /流星雨|星空|銀河/.test(n) ? 'sky' : /燈|[耶聖]誕|光影|光雕/.test(n) ? 'light' : /花季|花海|花祭|櫻|梅花|桐花|賞花/.test(n) ? 'flower' : /遶境|媽祖|廟|中元|王船|平安|祭典/.test(n) ? 'folk' : /賞鳥|賞鷹|賞蝶|螢|雲海|日出/.test(n) ? 'nature' : 'other';
+const EXT = ' target="_blank" rel="noopener"';
+
+/* 某一天的所有活動：key 是當天開始、只有幾天或指定日期的，其餘算進行中 */
+function dayItems(d) {
+  const on = x => x.days ? x.days.includes(d) : x.s <= d && x.e >= d;
+  const main = x => x.s === d || !!x.days || diff(x.s, x.e) <= 3;
+  const g = cf.region, out = [];
+  EV.forEach(e => {
+    if (e.w.tbd || !on(e.w) || (g && e.region !== g && e.city !== '全台' && e.region !== '全')) return;
+    out.push({ cat: e.cat, key: main(e.w), end: e.w.e, name: e.name, est: e.w.est, sub: `${e.city}，${e.meteor ? bestText(e.w) : brief(e.w)}`, at: `href="#e-${e.id}"` });
+  });
+  (AUTO.extra || []).forEach(x => {
+    if (!on(x) || !inArea(x.city, g)) return;
+    out.push({ cat: guessCat(x.name), key: main(x), end: x.e, name: x.name, sub: [x.city, brief(x)].filter(Boolean).join('，'), at: `href="${safe(x.url) || 'https://www.google.com/search?q=' + encodeURIComponent(x.name)}"${EXT}` });
+  });
+  CLUB.forEach(c => {
+    if (!(c.deadline ? c.deadline === d : c.s && on(c)) || !inArea(c.org, g)) return;
+    out.push({ cat: 'club', key: true, dl: !!c.deadline, end: d, name: c.title, sub: `${c.org}，${c.deadline ? '比賽徵件這天截止' : KINDS[c.kind] || ''}`, at: `href="${safe(c.url)}"${EXT}` });
+  });
+  return out.filter(x => !cf.cat || x.cat === cf.cat).sort((x, y) => y.key - x.key || (x.end < y.end ? -1 : x.end > y.end ? 1 : 0));
+}
+function dayPanel(d) {
+  const a = dayItems(d), can = a.filter(x => !x.dl).length, k = a.filter(x => x.key), rest = a.filter(x => !x.key), max = Math.max(3, 6 - k.length);
+  const li = x => `<li><a class="ev c-${x.cat}" ${x.at}><i${x.dl ? ' class="dl"' : ''}></i><span><b>${esc(x.name)}</b><small><em>${CALCATS[x.cat]}</em>，${x.est ? '推估，' : ''}${esc(x.sub)}</small></span></a></li>`;
+  const show = dayAll || rest.length <= max + 1 ? rest : rest.slice(0, max);
+  return `<div class="dayp${dayAnim ? ' go' : ''}" id="dayp" style="--col:${wd(d)}"><div class="in"><h3>${mdw(d)}<small>${can ? `${can} 檔能拍` : a.length ? '只有比賽截止' : cf.cat || cf.region ? '這個篩選沒有活動' : '沒有收錄的活動'}</small></h3>
+  ${k.length ? `<h4>當天開始或只有這幾天</h4><ul>${k.map(li).join('')}</ul>` : ''}${rest.length ? `${k.length ? '<h4>進行中</h4>' : ''}<ul>${show.map(li).join('')}</ul>` : ''}${show.length < rest.length ? `<button class="more" data-dall>還有 ${rest.length - show.length} 檔</button>` : ''}</div></div>`;
+}
 function cal(year) {
   const head = `<header class="band title"><h1>${year ? '全年檔期' : '月曆'}</h1></header><div class="seg" role="group" aria-label="切換檢視"><button data-go="cal" aria-pressed="${!year}">月曆</button><button data-go="year" aria-pressed="${!!year}">全年檔期</button></div>`;
   if (year) {
     const from = TODAY.slice(0, 8) + '01', a = EV.filter(e => e.w.s < add(from, 365));
     return `${head}<section class="sec">${gantt(a, from, 365, [from, ...firsts(from, 11)].filter((_, i) => i % 2 === 0))}</section>${foot()}`;
   }
-  const f = cur + '-01', n = new Date(Date.UTC(Y(f), M(f), 0)).getUTCDate();
-  const cells = Array(wd(f)).fill('<span></span>');
+  const f = cur + '-01', n = new Date(Date.UTC(Y(f), M(f), 0)).getUTCDate(), lead = wd(f), order = Object.keys(CALCATS);
+  const cells = Array(lead).fill('<span></span>');
   for (let i = 0; i < n; i++) {
-    const d = add(f, i), l = lunar(d), h = hits(d).filter(e => e.w.s === d || diff(e.w.s, e.w.e) <= 3 || e.w.days);
-    const dl = CLUB.some(c => c.deadline === d), co = CLUB.some(c => !c.deadline && c.s <= d && c.e >= d);
-    const seen = new Set(), dots = [...h.filter(e => !seen.has(e.cat) && seen.add(e.cat)).map(e => `<i class="c-${e.cat}${e.w.est ? ' est' : ''}"></i>`), co ? '<i class="c-club"></i>' : '', dl ? '<i class="dl"></i>' : ''].filter(Boolean).slice(0, 4).join('');
-    cells.push(`<button class="day${d === TODAY ? ' td' : ''}" data-day="${d}" aria-pressed="${d === sel}" aria-label="${M(d)}月${D(d)}日，${hits(d).length} 檔活動"><b class="${wkCls(d)}">${i + 1}</b><small>${l ? (l.day === 1 ? LM[l.m] + '月' : LD(l.day)) : ''}</small><span class="dots">${dots}</span></button>`);
+    const d = add(f, i), l = lunar(d), a = dayItems(d), by = {};
+    a.forEach(x => { if (!x.dl) by[x.cat] = by[x.cat] || x.key; });
+    const dots = order.filter(k => k in by).map(k => `<i class="c-${k}${by[k] ? ' k' : ''}"></i>`).join('') + (a.some(x => x.dl) ? '<i class="dl"></i>' : '');
+    const say = order.filter(k => a.some(x => x.cat === k)).map(k => `${CALCATS[k]} ${a.filter(x => x.cat === k).length}`).join('、');
+    cells.push(`<button class="day${d === TODAY ? ' td' : ''}" data-day="${d}" aria-expanded="${d === sel}" aria-label="${M(d)}月${D(d)}日，${say || '沒有活動'}"><b class="${wkCls(d)}">${i + 1}</b><small>${l ? (l.day === 1 ? LM[l.m] + '月' : LD(l.day)) : ''}</small><span class="dots">${dots}</span></button>`);
   }
-  const a = hits(sel).sort((x, y) => diff(x.w.s, x.w.e) - diff(y.w.s, y.w.e)), c = CLUB.filter(x => x.deadline === sel || (!x.deadline && x.s <= sel && x.e >= sel));
+  while (cells.length % 7) cells.push('<span></span>');
+  if (sel.slice(0, 7) === cur) cells.splice((Math.floor((lead + D(sel) - 1) / 7) + 1) * 7, 0, dayPanel(sel));
+  dayAnim = false;
   const nav = (dir, lab, p) => `<button data-mon="${dir}" aria-label="${lab}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${p}"/></svg></button>`;
-  return `${head}<div class="mon">${nav(-1, '上個月', 'M13 3l-7 7 7 7')}<h2>${Y(f)} 年 ${M(f)} 月</h2>${nav(1, '下個月', 'M7 3l7 7-7 7')}</div>
+  const tbd = EV.filter(e => e.w.tbd && (!cf.cat || e.cat === cf.cat) && (!cf.region || e.region === cf.region));
+  const used = new Set((AUTO.extra || []).map(x => guessCat(x.name)));
+  return `${head}<div class="chips cc" role="group" aria-label="篩選月曆"><button class="chip" data-cc="" aria-pressed="${!cf.cat}">全部</button>${Object.entries(CALCATS).filter(([k]) => k !== 'other' || used.has(k)).map(([k, v]) => `<button class="chip c-${k}" data-cc="${k}" aria-pressed="${cf.cat === k}"><i></i>${v}</button>`).join('')}
+    <select class="chip${cf.region ? ' on' : ''}" id="crg" aria-label="地區"><option value="">全部地區</option>${REGIONS.map(g => `<option value="${g}"${cf.region === g ? ' selected' : ''}>${g}${g.length === 1 ? '部' : ''}</option>`).join('')}</select></div>
+  <div class="mon">${nav(-1, '上個月', 'M13 3l-7 7 7 7')}<h2>${Y(f)} 年 ${M(f)} 月</h2>${nav(1, '下個月', 'M7 3l7 7-7 7')}</div>
+  <p class="key cal"><span><i class="big"></i>當天開始或只有這幾天</span><span><i class="sm"></i>進行中</span><span><i class="dl"></i>比賽截止</span></p>
   <div class="grid">${[...WK].map((w, i) => `<span class="w ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</span>`).join('')}${cells.join('')}</div>
-  <p class="key" style="padding:4px var(--pad) 0">${Object.entries(CATS).map(([k, v]) => `<span><i class="k c-${k}"></i>${v}</span>`).join('')}<span><i class="k c-club"></i>學會活動</span><span><i class="dl"></i>比賽截止</span><span><i class="pt est"></i>空心是推估</span></p>
-  <section class="sec" id="dayl"><h2>${mdw(sel)}</h2><p>${a.length ? `${a.length} 檔能拍` : '這天沒有收錄的活動'}</p>${c.map(clubRow).join('')}${list(a)}</section>`;
+  ${sel ? '' : '<p class="hint">點日期，看那天有什麼可以拍</p>'}
+  ${tbd.length ? `<section class="sec"><h2>日期還沒定</h2><p>公布後會出現在月曆上</p>${list(tbd)}</section>` : ''}${foot()}`;
+}
+/* 展開後，點的那一天留在原位；內容被底部擋住時才往上捲 */
+function pickDay(d) {
+  const at = () => $(`[data-day="${d}"]`)?.getBoundingClientRect(), y0 = at()?.top;
+  sel = sel === d ? '' : d; dayAll = false; dayAnim = !!sel; paint(true);
+  const b = $(`[data-day="${d}"]`); b?.focus({ preventScroll: true });
+  if (y0 !== undefined) scrollBy(0, at().top - y0);
+  const inn = $('#dayp .in'); if (!inn) return;
+  const r = at(), over = r.bottom + inn.scrollHeight + 16 - (innerHeight - $('#tabs').offsetHeight);
+  if (over > 0) scrollBy({ top: Math.min(over, r.top - 12), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 
 /* ---------- 學會 ---------- */
@@ -335,8 +387,10 @@ document.addEventListener('click', async e => {
   else if ('reset' in d) { flt.cat = flt.region = ''; paint(true); }
   else if ('ck' in d) { ck = d.ck; paint(true); }
   else if ('go' in d) location.replace('#' + d.go);
-  else if ('mon' in d) { const t = new Date(Date.UTC(+cur.slice(0, 4), +cur.slice(5) - 1 + +d.mon, 1)); cur = iso(t).slice(0, 7); sel = cur === TODAY.slice(0, 7) ? TODAY : cur + '-01'; paint(true); }
-  else if ('day' in d) { sel = d.day; paint(true); $(`[data-day="${sel}"]`)?.focus({ preventScroll: true }); }
+  else if ('mon' in d) { const t = new Date(Date.UTC(+cur.slice(0, 4), +cur.slice(5) - 1 + +d.mon, 1)); cur = iso(t).slice(0, 7); sel = cur === TODAY.slice(0, 7) ? TODAY : ''; dayAll = false; paint(true); }
+  else if ('day' in d) pickDay(d.day);
+  else if ('dall' in d) { dayAll = true; paint(true); }
+  else if ('cc' in d) { cf.cat = d.cc; dayAll = false; paint(true); }
   else if ('back' in d) { if (history.state?.in) history.back(); else location.replace('#' + (tab || 'home')); }
   else if ('fav' in d) {
     favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav);
@@ -349,7 +403,7 @@ document.addEventListener('click', async e => {
     try { if (navigator.share) await navigator.share(s); else { await navigator.clipboard.writeText(s.text + ' ' + s.url); toast('已複製連結'); } } catch (err) { if (err.name !== 'AbortError') toast('沒辦法分享，請直接複製網址'); }
   }
 });
-document.addEventListener('change', e => { if (e.target.id === 'rg') { flt.region = e.target.value; paint(true); } });
+document.addEventListener('change', e => { if (e.target.id === 'rg') { flt.region = e.target.value; paint(true); } else if (e.target.id === 'crg') { cf.region = e.target.value; dayAll = false; paint(true); } });
 /* 縮圖失敗時改用原圖網址，再失敗就收起來 */
 document.addEventListener('error', e => {
   const i = e.target; if (i.tagName !== 'IMG') return;
