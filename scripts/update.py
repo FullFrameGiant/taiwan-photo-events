@@ -213,6 +213,17 @@ def same_event(name, known):
     return any(n == k or (len(k) >= 5 and k in n) or (len(n) >= 5 and n in k) for k in known)
 
 
+def add_points(extra, source):
+    """年曆沒有座標，從開放資料（或上次結果）的同名活動補上；縣市對不上的不採用。"""
+    for x in extra:
+        for o in source:
+            if x.get("pt"):
+                break
+            key = re.sub(r"20\d\d年?", "", norm(o["name"]))
+            if o.get("pt") and key and same_event(x["name"], {key}) and (not x["city"] or not o["city"] or x["city"] == o["city"]):
+                x["pt"] = o["pt"]
+
+
 def match_editions(events, cal):
     matched, hit = {}, set()
     for ev in events:
@@ -279,6 +290,15 @@ def biggest_list(x):
     return best
 
 
+def point_of(rec):
+    """活動座標。超出台灣範圍或沒有填的不採用。"""
+    try:
+        lat, lng = float(rec.get("PositionLat") or 0), float(rec.get("PositionLon") or 0)
+    except (TypeError, ValueError):
+        return None
+    return [round(lat, 5), round(lng, 5)] if 21.5 < lat < 26.6 and 118 < lng < 122.6 else None
+
+
 def parse_open_data(raw):
     recs = []
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -302,6 +322,8 @@ def parse_open_data(raw):
         url = str(r.get("WebsiteURL") or "")
         out.append({"name": name[:60], "s": s, "e": e, "city": city_of(r),
                     "url": url if url.startswith("http") else "", "by": "觀光署開放資料"})
+        if point_of(r):
+            out[-1]["pt"] = point_of(r)
     return out
 
 
@@ -731,6 +753,7 @@ def main():
     res["extra"] += [x for x in od if not same_event(x["name"], known) and not wrong_year(x["name"], x)] if od is not None and cal is not None else \
         [x for x in old.get("extra", []) if x["by"] == "觀光署開放資料" and x["e"] >= str(TODAY)]
     res["extra"] = dedupe(res["extra"], events)
+    add_points(res["extra"], (od or []) + old.get("extra", []))
 
     peaks = [(ev["meteor"]["id"], dt.date.fromisoformat(x["peak"][:10]), ev["meteor"]["zhr"]) for ev in events if ev.get("meteor") for x in ev["editions"]]
     was = old.get("meteor", {})

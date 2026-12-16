@@ -180,7 +180,7 @@ function foot() {
   const bad = (AUTO.sources || []).filter(s => !s.ok);
   return `<footer class="foot"><p>${AUTO.generated ? `自動更新：${esc(AUTO.generated)}，每月 1 號和 15 號執行。` : '活動資料整理於 2026/12/16，之後每月 1 號和 15 號自動更新。'}${bad.length && AUTO.generated ? `這次沒抓到：${bad.map(s => esc(s.name)).join('、')}，沿用上次資料。` : ''}</p>
   <p>日期可能臨時異動，出發前請再看一次主辦單位公告。拍攝筆記是一般建議，現場以安全與規定為準。</p>
-  <p>活動日期參考<a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001019" target="_blank" rel="noopener">交通部觀光署活動年曆</a>與<a href="https://data.gov.tw/dataset/7778" target="_blank" rel="noopener">觀光資訊資料庫</a>（政府資料開放授權條款第 1 版）。流星雨參考<a href="https://www.imo.net/meteor-shower-calendar-2027/" target="_blank" rel="noopener">國際流星組織</a>與<a href="https://tam.gov.taipei/News.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411" target="_blank" rel="noopener">臺北市立天文館</a>，新聞由<a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>搜尋。照片來自維基共享資源，作者與授權標在每張照片下方。</p></footer>`;
+  <p>活動日期參考<a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001019" target="_blank" rel="noopener">交通部觀光署活動年曆</a>與<a href="https://data.gov.tw/dataset/7778" target="_blank" rel="noopener">觀光資訊資料庫</a>（政府資料開放授權條款第 1 版）。流星雨參考<a href="https://www.imo.net/meteor-shower-calendar-2027/" target="_blank" rel="noopener">國際流星組織</a>與<a href="https://tam.gov.taipei/News.aspx?n=B64052C7930D4913&sms=2CF1F5E2E0B96411" target="_blank" rel="noopener">臺北市立天文館</a>，新聞由<a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>搜尋。照片來自維基共享資源，作者與授權標在每張照片下方。地圖底圖是<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>的臺灣通用電子地圖，活動位置參考 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者與中文維基百科。</p></footer>`;
 }
 function home() {
   const on = EV.filter(e => e.on).sort((a, b) => a.left - b.left), soon = EV.filter(e => !e.on && !e.w.tbd && e.till <= 30);
@@ -192,7 +192,7 @@ function home() {
   const groups = {};
   next.forEach(e => (groups[e.start.slice(0, 7)] ||= []).push(e));
   const ex = (AUTO.extra || []).filter(x => x.e >= TODAY);
-  return `<header class="band"><h1>台灣拍照活動追蹤</h1><div class="today">
+  return `<header class="band"><h1>台灣拍照活動追蹤</h1><a class="mapb" href="#map" aria-label="在地圖上看附近正在進行的活動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S4.5 15 4.5 9.7a7.5 7.5 0 0115 0C19.5 15 12 21.5 12 21.5z"/><circle cx="12" cy="9.7" r="2.7"/></svg></a><div class="today">
     <div class="page"><p class="ym">${Y(TODAY)} 年 ${M(TODAY)} 月</p><p class="d ${wkCls(TODAY)}">${D(TODAY)}</p><p class="wk ${wkCls(TODAY)}">星期${WK[wd(TODAY)]}${l ? '<br>' + l.text : ''}</p></div>
     <div><p class="sum">今天 ${on.length} 檔能拍<br>30 天內再開 ${soon.length} 檔</p><p>${dl ? `比賽 ${M(dl.deadline)}/${D(dl.deadline)} 截止：${esc(dl.title)}` : ''}</p></div></div></header>
   <div class="bar"><div class="chips" role="group" aria-label="篩選活動"><button class="chip" data-cat="" aria-pressed="${!flt.cat}">全部</button>${Object.entries(CATS).map(([k, v]) => `<button class="chip c-${k}" data-cat="${k}" aria-pressed="${flt.cat === k}">${v}</button>`).join('')}
@@ -352,10 +352,13 @@ function toCal(ev) {
 
 /* ---------- 畫面切換 ---------- */
 let tab = '', open = null, back = null, scrolls = {};
-const VIEWS = { home, cal: () => cal(false), year: () => cal(true), club, fav };
+const VIEWS = { home, cal: () => cal(false), year: () => cal(true), club, fav, map: () => mapView() };
 function paint(keep) {
   const y = keep ? scrollY : scrolls[tab] || 0, cx = $('.chips')?.scrollLeft || 0;
+  if (tab !== 'map') mapLeave();
   $('#view').innerHTML = VIEWS[tab]();
+  document.body.classList.toggle('onmap', tab === 'map');
+  if (tab === 'map') mapEnter();
   if (keep && $('.chips')) $('.chips').scrollLeft = cx;
   document.querySelectorAll('#tabs a').forEach(a => (a.dataset.t === (tab === 'year' ? 'cal' : tab)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo(0, y);
